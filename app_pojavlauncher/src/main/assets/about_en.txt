@@ -1,4 +1,4 @@
-CxW Launcher, version 2.21.9 by CoCo X Who? (Android Java Edition engine based on Amethyst and PojavLauncher)<br>
+CxW Launcher, version 2.22.1.0 by CoCo X Who? (Android Java Edition engine based on Amethyst and PojavLauncher)<br>
 Developer: CoCo X Who? — TikTok &amp; YouTube: @cocoxwho — Email: cocoxwho@gmail.com<br><br>
 
 * License:<br>

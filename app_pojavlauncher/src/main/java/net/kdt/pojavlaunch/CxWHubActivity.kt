@@ -54,7 +54,7 @@ class CxWHubActivity : Activity() {
             setPadding(dp(12), 0, 0, 0)
         }
         heading.addView(label("CXW LAUNCHER", 22, Color.WHITE, true))
-        heading.addView(label("Versi 2.21.9 • Pilih edisi", 13, muted))
+        heading.addView(label("Versi 2.22.1.0 • Pilih edisi", 13, muted))
         header.addView(heading)
         content.addView(header, margins(bottom = 18))
 
