@@ -32,8 +32,8 @@
         android:allowNativeHeapPointerTagging="false"
         android:appCategory="game"
         android:hasFragileUserData="true"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:icon="@mipmap/cxw_launcher"
+        android:roundIcon="@mipmap/cxw_launcher_round"
         android:isGame="true"
         android:label="@string/app_name"
         android:process=":launcher"
@@ -62,6 +62,26 @@
             android:name=".LauncherActivity"
             android:label="@string/app_short_name"
             android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name=".CxWLauncherActivity"
+            android:exported="false"
+            android:label="CxW Launcher"
+            android:screenOrientation="sensor"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CxWMicrosoftLoginActivity"
+            android:exported="false"
+            android:label="Microsoft sign in"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CxWVideoActivity"
+            android:exported="false"
+            android:label="Minecraft video"
+            android:configChanges="keyboardHidden|orientation|screenSize" />
+        <activity
+            android:name=".CxWHubActivity"
+            android:exported="false"
+            android:label="CxW Launcher" />
         <activity
             android:name=".ImportControlActivity"
             android:configChanges="keyboard|keyboardHidden"
@@ -138,5 +158,6 @@
     </application>
     <queries>
         <package android:name="net.kdt.pojavlaunch.ffmpeg"/>
+        <package android:name="com.mojang.minecraftpe" />
     </queries>
 </manifest>

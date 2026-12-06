@@ -1,7 +1,8 @@
-%s (Minecraft Java Launcher for Android), version %s by Tran Khanh Duy (based on "Boardwalk" app)<br>
+CxW Launcher, version 2.21.9 by CoCo X Who? (Android Java Edition engine based on Amethyst and PojavLauncher)<br>
+Developer: CoCo X Who? — TikTok &amp; YouTube: @cocoxwho — Email: cocoxwho@gmail.com<br><br>
 
 * License:<br>
- • This application is licensed under <a href="https://github.com/PojavLauncherTeam/PojavLauncher/blob/master/LICENSE">GNU GPLv3</a>.<br>
+ • The Android launcher engine is based on Amethyst/PojavLauncher. Its source and license notices are included with this project; the upstream launcher is licensed under <a href="https://github.com/AngelAuraMC/Amethyst-Android/blob/v3_openjdk/LICENSE">GNU LGPLv3</a>.<br>
  
 * Credits / Third party components and their licenses:<br>
  • Apache Commons Compress (unknown or Apache License 2.0).<br>

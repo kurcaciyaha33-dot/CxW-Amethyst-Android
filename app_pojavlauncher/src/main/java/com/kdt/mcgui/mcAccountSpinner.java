@@ -218,6 +218,16 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         return mSelectecAccount;
     }
 
+    /** Reload account files and select a preferred account created by an external auth provider. */
+    public void reloadAccounts(String preferredUsername){
+        reloadAccounts(true, 0);
+        int position = mAccountList.indexOf(preferredUsername);
+        if(position > 0){
+            pickAccount(position);
+            setSelection(position, false);
+        }
+    }
+
     public int getLoginState(){
         return mLoginStep;
     }

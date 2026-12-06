@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import com.kdt.mcgui.ProgressLayout;
 
 import net.kdt.pojavlaunch.R;
+import net.kdt.pojavlaunch.BuildConfig;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.authenticator.listener.DoneListener;
 import net.kdt.pojavlaunch.authenticator.listener.ErrorListener;
@@ -126,7 +127,7 @@ public class MicrosoftBackgroundLogin {
         Log.i("MicrosoftLogin", "isRefresh=" + isRefresh + ", authCode= "+authcode);
 
         String formData = convertToFormData(
-                "client_id", "00000000402b5328",
+                "client_id", BuildConfig.AZURE_CLIENT_ID,
                 isRefresh ? "refresh_token" : "code", authcode,
                 "grant_type", isRefresh ? "refresh_token" : "authorization_code",
                 "redirect_url", "https://login.live.com/oauth20_desktop.srf",

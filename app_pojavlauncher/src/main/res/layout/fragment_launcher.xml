@@ -46,10 +46,17 @@
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="0dp"
 				android:text="@string/mcl_button_discord"
-				android:drawableStart="@drawable/ic_discord"
+				android:drawableStart="@drawable/ic_menu_news"
 				app:layout_constraintTop_toTopOf="parent"
 				app:layout_constraintStart_toEndOf="@id/social_divider"
 				app:layout_constraintEnd_toEndOf="parent"/>
+			<com.kdt.mcgui.LauncherMenuButton
+				android:id="@+id/edition_hub_button"
+				style="@style/LauncherMenuButton.Universal"
+				android:layout_width="match_parent"
+				android:drawableStart="@drawable/ic_menu_news"
+				android:text="@string/cxw_edition_hub"
+				app:layout_constraintTop_toBottomOf="@id/news_button" />
 
 
 			<com.kdt.mcgui.LauncherMenuButton
@@ -58,7 +65,7 @@
 				android:layout_width="match_parent"
 				android:drawableStart="@drawable/ic_menu_custom_controls"
 				android:text="@string/mcl_option_customcontrol"
-				app:layout_constraintTop_toBottomOf="@id/news_button" />
+				app:layout_constraintTop_toBottomOf="@id/edition_hub_button" />
 
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/install_jar_button"

@@ -14,7 +14,7 @@
     <!-- AlertDialog title -->
     <string name="alerttitle_installmod">Válassz ki egy mod telepítőt</string>
     <!-- Error messages -->
-    <string name="error_fatal">A Amethyst váratlanul kicrashelt</string>
+    <string name="error_fatal">A CxW Launcher váratlanul kicrashelt</string>
     <string name="error_no_version">Nincs verzió!</string>
     <string name="error_show_more">Mutass többet</string>
     <string name="error_show_less">Mutass kevesebbet</string>
@@ -377,7 +377,7 @@ mcl_indítás_letöltés_folyamatban"</string>
     <string name="controller_remapper_expand_entry">Kibontás a kulcskódok módosításához</string>
     <string name="preference_remap_controller_title">Kontroller billentyűk összerendelésének megváltoztatása</string>
     <string name="preference_remap_controller_description">Lehetővé teszi, hogy módosítsd a billentyűket a kontroller gombjaira</string>
-    <string name="mcl_button_discord">Discord</string>
+    <string name="mcl_button_discord">YouTube @cocoxwho</string>
     <string name="ltw_render_distance_warning_msg">A GPU-d képtelen 7 vagy nagyobb megjelenítési távolságot renderelni Sodium vagy ahoz hasonló modok nélkül. A mehjelenítési távolság automatikusan csókkentve lesz, hogy ha megnyomod az \"OK\" gombot.</string>
     <string name="mcl_button_open_directory">Játékkönyvtár megnyitása</string>
     <string name="local_login_bad_username_title">Nem megfelelő felhasználónév</string>

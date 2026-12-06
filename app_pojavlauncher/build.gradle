@@ -7,7 +7,7 @@ static def getDate() { return new Date().format('yyyyMMdd') }
 def getVersionName = {
     // Get the last version tag, as well as the short head of the last commit
     String TAG = ""
-    String semVer = "1.1.7"
+    String semVer = "2.21.9"
     // Used by the fallback for github actions
     String TAG_PART_COMMIT = ""
     String TAG_STRING
@@ -65,6 +65,9 @@ def getCFApiKey = {
     return "DUMMY";
 }
 
+def cxwAzureClientId = System.getenv("CXW_AZURE_CLIENT_ID")?.trim()
+if (!cxwAzureClientId) cxwAzureClientId = "00000000402b5328"
+
 configurations {
     instrumentedClasspath {
         canBeConsumed = false
@@ -100,11 +103,12 @@ android {
     }
 
     defaultConfig {
-        applicationId "org.angelauramc.amethyst"
-        minSdkVersion 21
+        applicationId "com.cocoxwho.launcher"
+        minSdkVersion 27
         targetSdkVersion 34
-        versionCode 10000000
-        versionName getVersionName()
+        versionCode 22109
+        versionName "2.21.9"
+        buildConfigField 'String', 'AZURE_CLIENT_ID', "\"${cxwAzureClientId}\""
         multiDexEnabled true //important
         resValue 'string', 'curseforge_api_key', getCFApiKey()
         externalNativeBuild {
@@ -115,6 +119,15 @@ android {
         }
     }
 
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'
+            universalApk true
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix '.debug'
@@ -122,11 +135,11 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.customDebug
-            resValue "string", "app_name", "Amethyst (Debug)"
-            resValue "string", "app_short_name", "Amethyst (Debug)"
-            resValue 'string', 'application_package', 'org.angelauramc.amethyst.debug'
-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder.debug'
-            resValue 'string', 'shareProviderAuthority', 'org.angelauramc.amethyst.scoped.controlfolder.debug'
+            resValue "string", "app_name", "CxW Launcher"
+            resValue "string", "app_short_name", "CxW Launcher"
+            resValue 'string', 'application_package', 'com.cocoxwho.launcher.debug'
+            resValue 'string', 'storageProviderAuthorities', 'com.cocoxwho.launcher.scoped.gamefolder.debug'
+            resValue 'string', 'shareProviderAuthority', 'com.cocoxwho.launcher.scoped.controlfolder.debug'
         }
         proguard {
             initWith debug
@@ -146,10 +159,10 @@ android {
             // defaultConfig already set
             // multiDexEnabled = true
             // debuggable = true
-            resValue "string", "app_name", "Amethyst"
-            resValue "string", "app_short_name", "Amethyst"
-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder'
-            resValue 'string', 'application_package', 'org.angelauramc.amethyst'
+            resValue "string", "app_name", "CxW Launcher"
+            resValue "string", "app_short_name", "CxW Launcher"
+            resValue 'string', 'storageProviderAuthorities', 'com.cocoxwho.launcher.scoped.gamefolder'
+            resValue 'string', 'application_package', 'com.cocoxwho.launcher'
         }
         gplay {
             initWith release
@@ -180,6 +193,7 @@ android {
     packagingOptions {
         jniLibs {
             useLegacyPackaging = true
+            excludes += ['lib/armeabi/**', 'lib/mips/**', 'lib/mips64/**']
             // If you're debugging mesa libs, put them here, android will strip them
             // and not properly link to source files, very smart android studio.
             keepDebugSymbols += ['**/libcutils.so']
@@ -255,3 +269,29 @@ dependencies {
 
 }
 apply from: rootProject.file('gradle/prefab_bypass.gradle')
+
+tasks.register('packageCxwApks') {
+    group = 'distribution'
+    description = 'Builds and names the four ABI APKs plus the universal APK.'
+    dependsOn 'assembleDebug'
+    doLast {
+        File sourceDir = file("$buildDir/outputs/apk/debug")
+        File destinationDir = rootProject.file('../dist-apks')
+        destinationDir.mkdirs()
+        def outputs = [
+                'arm64-v8a': 'CxW_Launcher-arm64-v8a.apk',
+                'armeabi-v7a': 'CxW_Launcher-armeabi-v7a.apk',
+                'x86': 'CxW_Launcher-x86.apk',
+                'x86_64': 'CxW_Launcher-x86_64.apk',
+                'universal': 'CxW_Launcher-Universal.apk'
+        ]
+        outputs.each { abi, outputName ->
+            File source = sourceDir.listFiles()?.find { it.name.toLowerCase().contains("-${abi}-debug.apk") }
+            if (source == null && abi == 'universal') {
+                source = sourceDir.listFiles()?.find { it.name.toLowerCase().contains('universal') && it.name.toLowerCase().endsWith('.apk') }
+            }
+            if (source == null) throw new GradleException("Missing APK split for ${abi} in ${sourceDir}")
+            copy { from source; into destinationDir; rename { outputName } }
+        }
+    }
+}

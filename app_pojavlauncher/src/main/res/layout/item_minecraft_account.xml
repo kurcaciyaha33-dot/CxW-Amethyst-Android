@@ -19,7 +19,7 @@
         app:drawableStartSize="@dimen/_30sdp"
 
         tools:text="HELLO THERE"
-        tools:drawableStart="@mipmap/ic_launcher"
+        tools:drawableStart="@mipmap/cxw_launcher"
 
 
         tools:ignore="RtlSymmetry" />

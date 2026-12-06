@@ -18,6 +18,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import net.kdt.pojavlaunch.R;
+import net.kdt.pojavlaunch.BuildConfig;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
@@ -55,7 +56,7 @@ public class MicrosoftLoginFragment extends Fragment {
             mWebview.clearFormData();
             mWebview.clearHistory();
             mWebview.loadUrl("https://login.live.com/oauth20_authorize.srf" +
-                    "?client_id=00000000402b5328" +
+                    "?client_id=" + Uri.encode(BuildConfig.AZURE_CLIENT_ID) +
                     "&response_type=code" +
                     "&scope=service%3A%3Auser.auth.xboxlive.com%3A%3AMBI_SSL" +
                     "&redirect_url=https%3A%2F%2Flogin.live.com%2Foauth20_desktop.srf");
@@ -102,7 +103,7 @@ public class MicrosoftLoginFragment extends Fragment {
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            if(url.startsWith("ms-xal-00000000402b5328")) {
+            if(url.startsWith("ms-xal-" + BuildConfig.AZURE_CLIENT_ID)) {
                 // Should be captured by the activity to kill the fragment and get
                 ExtraCore.setValue(ExtraConstants.MICROSOFT_LOGIN_TODO, Uri.parse(url));
                 Toast.makeText(view.getContext(), "Login started !", Toast.LENGTH_SHORT).show();
