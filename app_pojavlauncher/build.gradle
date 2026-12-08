@@ -117,7 +117,7 @@ android {
         versionName (System.getenv("RELEASE_VERSION") ?: getVersionName())
         multiDexEnabled true //important
         resValue 'string', 'curseforge_api_key', getCFApiKey()
-        resValue 'string', 'cxw_version', 'v' + (System.getenv("RELEASE_VERSION") ?: '2.23.4.1')
+        resValue 'string', 'cxw_version', 'v' + (System.getenv("RELEASE_VERSION") ?: '2.23.7.5')
         externalNativeBuild {
             ndkBuild {
                 // Fix for Windows command line length limit
