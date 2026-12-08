@@ -30,6 +30,22 @@ static void writeVersionFile(File[] jarFileArray, File versionFile){
 }
 
 subprojects {subproject ->
+    if (subproject.name == "androidnsbypass") {
+        subproject.plugins.withId("com.android.library") {
+            def androidExtension = subproject.extensions.findByName("android")
+            androidExtension.ndkVersion = "27.3.13750724"
+        }
+    }
+    if (subproject.name == "MioLibPatcher") {
+        subproject.afterEvaluate {
+            def javaExtension = subproject.extensions.findByName("java")
+            javaExtension.toolchain.languageVersion.set(JavaLanguageVersion.of(17))
+            subproject.tasks.withType(JavaCompile).configureEach {
+                options.encoding = "UTF-8"
+                options.release.set(8)
+            }
+        }
+    }
     if (subproject.name.contains("lwjgl")) return
     tasks.withType(Jar).configureEach {jar ->
         System.out.println("Subproject $subproject configuring jar task destination to app_pojavlauncher/src/main/assets/components/$subproject.name/")

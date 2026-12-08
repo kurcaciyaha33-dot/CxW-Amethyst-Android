@@ -1,0 +1,101 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/background_app">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mods &amp; Content"
+        android:textColor="@color/primary_text"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/minecraft_ten" />
+    <TextView
+        android:id="@+id/cxw_mods_version"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp"
+        android:textColor="@color/secondary_text"
+        android:textSize="12sp" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="false"
+        android:scrollbars="none">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/content_mod" style="@style/CxwContentTab" android:text="Mods" />
+            <Button android:id="@+id/content_modpack" style="@style/CxwContentTab" android:text="Modpacks" />
+            <Button android:id="@+id/content_resourcepack" style="@style/CxwContentTab" android:text="Resource Packs" />
+            <Button android:id="@+id/content_datapack" style="@style/CxwContentTab" android:text="Data Packs" />
+            <Button android:id="@+id/content_shader" style="@style/CxwContentTab" android:text="Shaders" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:orientation="horizontal">
+        <EditText
+            android:id="@+id/cxw_mods_query"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/background_line"
+            android:hint="Cari konten di Modrinth"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/primary_text"
+            android:textColorHint="@color/secondary_text"
+            android:textSize="14sp" />
+        <Spinner
+            android:id="@+id/cxw_mods_category"
+            android:layout_width="170dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/background_line" />
+        <Button
+            android:id="@+id/cxw_mods_search"
+            android:layout_width="88dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="@color/minebutton_color"
+            android:text="Search"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_text" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/cxw_mods_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/cxw_mods_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="4dp"
+        android:textColor="@color/secondary_text"
+        android:textSize="12sp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/cxw_mods_results"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp" />
+</LinearLayout>

@@ -46,6 +46,10 @@ public class MainMenuFragment extends Fragment {
         super(R.layout.fragment_launcher);
     }
 
+    public void openVersionSelector() {
+        if (mVersionSpinner != null) mVersionSpinner.performClick();
+    }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         Button mNewsButton = view.findViewById(R.id.news_button);

@@ -9,13 +9,16 @@ import static net.kdt.pojavlaunch.Tools.isOnline;
 import android.Manifest;
 import android.app.NotificationManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
@@ -38,6 +41,7 @@ import net.kdt.pojavlaunch.extra.ExtraCore;
 import net.kdt.pojavlaunch.extra.ExtraListener;
 import net.kdt.pojavlaunch.fragments.MainMenuFragment;
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
+import net.kdt.pojavlaunch.fragments.CxwModsFragment;
 import net.kdt.pojavlaunch.fragments.SelectAuthFragment;
 import net.kdt.pojavlaunch.lifecycle.ContextAwareDoneListener;
 import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
@@ -133,6 +137,7 @@ public class LauncherActivity extends BaseActivity {
     private ProgressServiceKeeper mProgressServiceKeeper;
     private ModloaderInstallTracker mInstallTracker;
     private NotificationManager mNotificationManager;
+    private boolean mOpenInstallationsAfterHome;
 
     /* Allows to switch from one button "type" to another */
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
@@ -140,6 +145,15 @@ public class LauncherActivity extends BaseActivity {
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
+            if (f instanceof MainMenuFragment) {
+                setSelectedNavigation(R.id.nav_play);
+                if (mOpenInstallationsAfterHome) {
+                    mOpenInstallationsAfterHome = false;
+                    ((MainMenuFragment) f).openVersionSelector();
+                }
+            } else if (f instanceof LauncherPreferenceFragment) {
+                setSelectedNavigation(R.id.nav_settings);
+            }
         }
     };
 
@@ -354,6 +368,7 @@ public class LauncherActivity extends BaseActivity {
         super.onResume();
         ContextExecutor.setActivity(this);
         mInstallTracker.attach();
+        refreshBedrockNavigation();
     }
 
     @Override
@@ -488,5 +503,86 @@ public class LauncherActivity extends BaseActivity {
         mSettingsButton = findViewById(R.id.setting_button);
         mAccountSpinner = findViewById(R.id.account_spinner);
         mProgressLayout = findViewById(R.id.progress_layout);
+        bindCxwNavigation();
+    }
+
+    private void bindCxwNavigation() {
+        Button play = findViewById(R.id.nav_play);
+        Button installations = findViewById(R.id.nav_installations);
+        Button mods = findViewById(R.id.nav_mods);
+        Button bedrock = findViewById(R.id.nav_bedrock);
+        Button settings = findViewById(R.id.nav_settings);
+
+        if (play != null) play.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_play);
+            Tools.backToMainMenu(this);
+        });
+        if (installations != null) installations.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_installations);
+            Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+            if (current instanceof MainMenuFragment) {
+                ((MainMenuFragment) current).openVersionSelector();
+            } else {
+                mOpenInstallationsAfterHome = true;
+                Tools.backToMainMenu(this);
+            }
+        });
+        if (mods != null) mods.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_mods);
+            Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+            if (!(current instanceof CxwModsFragment)) {
+                Tools.swapFragment(this, CxwModsFragment.class, "CXW_MODS", null);
+            }
+        });
+        if (bedrock != null) {
+            refreshBedrockNavigation();
+            bedrock.setOnClickListener(v -> openMinecraftForAndroid());
+            bedrock.setOnLongClickListener(v -> {
+                openMinecraftPlayStore();
+                return true;
+            });
+        }
+        if (settings != null) settings.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_settings);
+            Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+            if (!(current instanceof LauncherPreferenceFragment)) {
+                Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+            }
+        });
+        setSelectedNavigation(R.id.nav_play);
+    }
+
+    private void setSelectedNavigation(int selectedId) {
+        int[] ids = {R.id.nav_play, R.id.nav_installations, R.id.nav_mods, R.id.nav_bedrock, R.id.nav_settings};
+        for (int id : ids) {
+            View item = findViewById(id);
+            if (item != null) item.setSelected(id == selectedId);
+        }
+    }
+
+    private void refreshBedrockNavigation() {
+        Button bedrock = findViewById(R.id.nav_bedrock);
+        if (bedrock == null) return;
+        bedrock.setText(getPackageManager().getLaunchIntentForPackage("com.mojang.minecraftpe") == null
+                ? "Install Minecraft for Android" : "Minecraft for Android");
+    }
+
+    private void openMinecraftForAndroid() {
+        Intent launch = getPackageManager().getLaunchIntentForPackage("com.mojang.minecraftpe");
+        if (launch != null) {
+            startActivity(launch);
+        } else {
+            openMinecraftPlayStore();
+        }
+    }
+
+    private void openMinecraftPlayStore() {
+        Uri playStore = Uri.parse("market://details?id=com.mojang.minecraftpe");
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, playStore));
+        } catch (Exception ignored) {
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=com.mojang.minecraftpe")));
+        }
     }
 }

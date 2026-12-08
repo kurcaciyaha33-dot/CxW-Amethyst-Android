@@ -1,53 +1,150 @@
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent">
+    android:orientation="horizontal"
+    android:background="@color/background_app">
 
-    <com.kdt.mcgui.mcAccountSpinner
-        android:id="@+id/account_spinner"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_42sdp"
+    <LinearLayout
+        android:id="@+id/cxw_sidebar"
+        android:layout_width="250dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="10dp"
+        android:background="@color/sidebar_background">
 
-        android:dropDownWidth="wrap_content"
-        android:dropDownVerticalOffset="@dimen/_42sdp"
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:text="MINECRAFT"
+            android:textColor="@color/primary_text"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/minecraft_ten" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:paddingTop="2dp"
+            android:text="CXW LAUNCHER"
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp"
+            android:letterSpacing="0.08" />
 
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"/>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="12dp"
+            android:background="#383838" />
 
-    <ImageButton
-        android:id="@+id/setting_button"
-        android:layout_width="@dimen/_52sdp"
-        android:layout_height="@dimen/_42sdp"
-        android:background="?attr/selectableItemBackground"
-        android:src="@drawable/ic_menu_settings"
-        android:scaleType="fitCenter"
+        <Button
+            android:id="@+id/nav_play"
+            style="@style/CxwNavigationButton"
+            android:background="@drawable/cxw_nav_button"
+            android:text="Minecraft: Java Edition" />
+        <Button
+            android:id="@+id/nav_installations"
+            style="@style/CxwNavigationButton"
+            android:background="@drawable/cxw_nav_button"
+            android:text="Installations" />
+        <Button
+            android:id="@+id/nav_mods"
+            style="@style/CxwNavigationButton"
+            android:background="@drawable/cxw_nav_button"
+            android:text="Mods" />
+        <Button
+            android:id="@+id/nav_bedrock"
+            style="@style/CxwNavigationButton"
+            android:background="@drawable/cxw_nav_button"
+            android:text="Minecraft for Android" />
 
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="4dp"
+            android:text="OTHER GAMES"
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp"
+            android:letterSpacing="0.06" />
+        <Button
+            android:id="@+id/nav_dungeons2"
+            style="@style/CxwNavigationButton.Disabled"
+            android:text="Minecraft Dungeons II" />
+        <Button
+            android:id="@+id/nav_dungeons"
+            style="@style/CxwNavigationButton.Disabled"
+            android:text="Minecraft Dungeons" />
+        <Button
+            android:id="@+id/nav_legends"
+            style="@style/CxwNavigationButton.Disabled"
+            android:text="Minecraft Legends" />
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
+        <Button
+            android:id="@+id/nav_settings"
+            style="@style/CxwNavigationButton"
+            android:background="@drawable/cxw_nav_button"
+            android:text="Settings" />
+        <TextView
+            android:id="@+id/cxw_version"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:text="@string/cxw_version"
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp" />
+    </LinearLayout>
 
-    <!-- Holding most of the dynamic content -->
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/container_fragment"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@color/background_app">
 
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/progress_layout"
-        app:layout_constraintTop_toBottomOf="@+id/account_spinner" />
+        <com.kdt.mcgui.mcAccountSpinner
+            android:id="@+id/account_spinner"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_42sdp"
+            android:dropDownWidth="wrap_content"
+            android:dropDownVerticalOffset="@dimen/_42sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/setting_button" />
 
+        <ImageButton
+            android:id="@+id/setting_button"
+            android:layout_width="@dimen/_52sdp"
+            android:layout_height="@dimen/_42sdp"
+            android:background="?attr/selectableItemBackground"
+            android:src="@drawable/ic_menu_settings"
+            android:scaleType="fitCenter"
+            android:contentDescription="Settings or Home"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <com.kdt.mcgui.ProgressLayout
-        android:id="@+id/progress_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/container_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/progress_layout"
+            app:layout_constraintTop_toBottomOf="@+id/account_spinner" />
 
-        app:layout_constraintBottom_toBottomOf="parent" />
-
-
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <com.kdt.mcgui.ProgressLayout
+            android:id="@+id/progress_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

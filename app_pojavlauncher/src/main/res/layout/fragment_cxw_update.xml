@@ -1,0 +1,64 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="22dp"
+    android:background="@color/background_app">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Update in App"
+        android:textColor="@color/primary_text"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/minecraft_ten" />
+    <TextView
+        android:id="@+id/cxw_update_current"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:textColor="@color/secondary_text"
+        android:textSize="13sp" />
+    <TextView
+        android:id="@+id/cxw_update_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="16dp"
+        android:textColor="@color/primary_text"
+        android:textSize="14sp" />
+    <ProgressBar
+        android:id="@+id/cxw_update_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginTop="12dp"
+        android:indeterminate="true"
+        android:max="100"
+        android:progress="0"
+        android:visibility="gone" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/cxw_update_check"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/minebutton_color"
+            android:text="Check for updates"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_text" />
+        <Button
+            android:id="@+id/cxw_update_install"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="10dp"
+            android:backgroundTint="@color/minebutton_color"
+            android:text="Download update"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_text"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

@@ -9,10 +9,13 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
 
 import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.R;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.fragments.CxwUpdateFragment;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
 /**
@@ -31,6 +34,25 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onCreatePreferences(Bundle b, String str) {
         addPreferencesFromResource(R.xml.pref_main);
         setupNotificationRequestPreference();
+        addCxwUpdatePreference();
+    }
+
+    private void addCxwUpdatePreference() {
+        PreferenceCategory category = new PreferenceCategory(requireContext());
+        category.setTitle("CxW Launcher");
+        getPreferenceScreen().addPreference(category);
+        Preference update = new Preference(requireContext());
+        update.setKey("cxw_update_in_app");
+        update.setTitle("Update in App");
+        update.setSummary("Periksa release GitHub yang cocok dengan ABI Android ini.");
+        update.setIcon(R.drawable.ic_menu_install_jar);
+        category.addPreference(update);
+        update.setOnPreferenceClickListener(preference -> {
+            if (getActivity() instanceof LauncherActivity) {
+                Tools.swapFragment((LauncherActivity) getActivity(), CxwUpdateFragment.class, "CXW_UPDATE", null);
+            }
+            return true;
+        });
     }
 
     private void setupNotificationRequestPreference() {
