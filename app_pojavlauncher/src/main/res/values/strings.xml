@@ -8,6 +8,8 @@
     <!-- Languages list part -->
 
     <!-- Login strings -->
+    <string name="login_error_invalid_username">Invalid username. It must be 3–16 characters and use only A–Z, 0–9, or underscores.</string>
+    <string name="login_microsoft">Microsoft login</string>
     <string name="login_online_username_hint">Username</string>
     <string name="login_online_login_label">Login</string>
 
@@ -444,6 +446,7 @@
     <string name="preference_renderer_mobileglues_settings">MobileGlues Renderer Settings</string>
     <string name="mg_renderer_glsl_cache">Max GLSL cache size</string>
     <string name="mg_renderer_angle">Use ANGLE as driver</string>
+    <string name="mg_renderer_multidraw">Multidraw emulation mode</string>
     <string name="mg_renderer_title_errorSetting">Error Filtering</string>
     <string name="mg_renderer_title_timerQueryExt">Disable GPU Utilization in F3 menu</string>
     <string name="mg_renderer_summary_timerQueryExt">Fixes random crashes when F3 is open on some Mali devices</string>
