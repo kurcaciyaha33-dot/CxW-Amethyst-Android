@@ -20,6 +20,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -146,7 +147,8 @@ public class LauncherActivity extends BaseActivity {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
             if (f instanceof MainMenuFragment) {
-                setSelectedNavigation(R.id.nav_play);
+                // Selection stays with whichever sidebar entry navigated
+                // here (Home and Java Edition both land on the main menu).
                 if (mOpenInstallationsAfterHome) {
                     mOpenInstallationsAfterHome = false;
                     ((MainMenuFragment) f).openVersionSelector();
@@ -507,32 +509,22 @@ public class LauncherActivity extends BaseActivity {
     }
 
     private void bindCxwNavigation() {
+        // Sidebar order/labels mirror the desktop launcher exactly.
+        // Installations and Mods live as tabs inside the Java Edition
+        // page (see MainMenuFragment), like on desktop.
+        Button home = findViewById(R.id.nav_home);
         Button play = findViewById(R.id.nav_play);
-        Button installations = findViewById(R.id.nav_installations);
-        Button mods = findViewById(R.id.nav_mods);
         Button bedrock = findViewById(R.id.nav_bedrock);
+        Button news = findViewById(R.id.nav_news);
         Button settings = findViewById(R.id.nav_settings);
 
+        if (home != null) home.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_home);
+            Tools.backToMainMenu(this);
+        });
         if (play != null) play.setOnClickListener(v -> {
             setSelectedNavigation(R.id.nav_play);
             Tools.backToMainMenu(this);
-        });
-        if (installations != null) installations.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_installations);
-            Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
-            if (current instanceof MainMenuFragment) {
-                ((MainMenuFragment) current).openVersionSelector();
-            } else {
-                mOpenInstallationsAfterHome = true;
-                Tools.backToMainMenu(this);
-            }
-        });
-        if (mods != null) mods.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_mods);
-            Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
-            if (!(current instanceof CxwModsFragment)) {
-                Tools.swapFragment(this, CxwModsFragment.class, "CXW_MODS", null);
-            }
         });
         if (bedrock != null) {
             refreshBedrockNavigation();
@@ -542,6 +534,10 @@ public class LauncherActivity extends BaseActivity {
                 return true;
             });
         }
+        if (news != null) news.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_news);
+            Tools.openURL(this, "https://www.minecraft.net/en-us/articles");
+        });
         if (settings != null) settings.setOnClickListener(v -> {
             setSelectedNavigation(R.id.nav_settings);
             Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
@@ -549,11 +545,13 @@ public class LauncherActivity extends BaseActivity {
                 Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
             }
         });
-        setSelectedNavigation(R.id.nav_play);
+        TextView versionView = findViewById(R.id.cxw_version);
+        if (versionView != null) versionView.setText("v" + BuildConfig.VERSION_NAME);
+        setSelectedNavigation(R.id.nav_home);
     }
 
     private void setSelectedNavigation(int selectedId) {
-        int[] ids = {R.id.nav_play, R.id.nav_installations, R.id.nav_mods, R.id.nav_bedrock, R.id.nav_settings};
+        int[] ids = {R.id.nav_home, R.id.nav_play, R.id.nav_rust, R.id.nav_bedrock, R.id.nav_news, R.id.nav_settings};
         for (int id : ids) {
             View item = findViewById(id);
             if (item != null) item.setSelected(id == selectedId);
@@ -564,7 +562,7 @@ public class LauncherActivity extends BaseActivity {
         Button bedrock = findViewById(R.id.nav_bedrock);
         if (bedrock == null) return;
         bedrock.setText(getPackageManager().getLaunchIntentForPackage("com.mojang.minecraftpe") == null
-                ? "Install Minecraft for Android" : "Minecraft for Android");
+                ? "Install Minecraft for Windows" : "Minecraft for Windows");
     }
 
     private void openMinecraftForAndroid() {

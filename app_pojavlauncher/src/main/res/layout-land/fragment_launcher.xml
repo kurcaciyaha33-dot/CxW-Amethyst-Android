@@ -38,6 +38,50 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/cxw_banner_gradient" />
+                <!-- Desktop-style promo card over the hero. Hidden by
+                     MainMenuFragment once any profile/installation exists. -->
+                <LinearLayout
+                    android:id="@+id/cxw_promo_card"
+                    android:layout_width="230dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="#E6171717"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.08"
+                        android:text="MINECRAFT: JAVA EDITION"
+                        android:textColor="@color/secondary_text"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Your next world awaits"
+                        android:textColor="@color/primary_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Create an installation, choose a version, and jump back into your worlds."
+                        android:textColor="@color/secondary_text"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/cxw_promo_new"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/cxw_tab_button"
+                        android:text="NEW INSTALLATION"
+                        android:textColor="@color/primary_text" />
+                </LinearLayout>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -51,6 +95,42 @@
                     android:fontFamily="@font/minecraft_ten" />
             </FrameLayout>
 
+            <!-- Edition tabs, same set/order as the desktop Java page. -->
+            <LinearLayout
+                android:id="@+id/cxw_edition_tabs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                app:layout_constraintTop_toBottomOf="@id/cxw_hero">
+                <Button
+                    android:id="@+id/tab_play"
+                    style="@style/CxwContentTab"
+                    android:text="Play" />
+                <Button
+                    android:id="@+id/tab_installations"
+                    style="@style/CxwContentTab"
+                    android:text="Installations" />
+                <Button
+                    android:id="@+id/tab_realms"
+                    style="@style/CxwContentTab"
+                    android:text="Realms" />
+                <Button
+                    android:id="@+id/tab_skins"
+                    style="@style/CxwContentTab"
+                    android:text="Skins" />
+                <Button
+                    android:id="@+id/tab_patch"
+                    style="@style/CxwContentTab"
+                    android:text="Patch Notes" />
+                <Button
+                    android:id="@+id/tab_mods"
+                    style="@style/CxwContentTab"
+                    android:text="Mods" />
+            </LinearLayout>
+
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/center_guideline"
                 android:layout_width="0dp"
@@ -63,7 +143,7 @@
                 android:layout_width="0dp"
                 android:drawableStart="@drawable/ic_menu_news"
                 android:text="@string/mcl_tab_wiki"
-                app:layout_constraintTop_toBottomOf="@id/cxw_hero"
+                app:layout_constraintTop_toBottomOf="@id/cxw_edition_tabs"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/social_divider"/>
             <View
@@ -80,7 +160,7 @@
                 android:layout_width="0dp"
                 android:drawableStart="@drawable/ic_discord"
                 android:text="@string/mcl_button_discord"
-                app:layout_constraintTop_toBottomOf="@id/cxw_hero"
+                app:layout_constraintTop_toBottomOf="@id/cxw_edition_tabs"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/social_divider"/>
 

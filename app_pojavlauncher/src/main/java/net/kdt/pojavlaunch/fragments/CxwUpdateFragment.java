@@ -160,18 +160,36 @@ public class CxwUpdateFragment extends Fragment {
 
     private static ReleaseAsset findAsset(JSONArray assets, String version, String abi) {
         if (assets == null) return null;
-        ReleaseAsset universal = null;
+        // Canonical release APKs are unversioned (CxWLauncher-{abi}.apk);
+        // also accept versioned and debug-suffixed names from manual uploads.
+        String v = version == null ? "" : version.toLowerCase(Locale.ROOT);
+        boolean hasAbi = abi != null && !abi.isEmpty();
+        String abiLower = hasAbi ? abi.toLowerCase(Locale.ROOT) : "";
+        ReleaseAsset best = null;
+        int bestScore = Integer.MAX_VALUE;
         for (int i = 0; i < assets.length(); i++) {
             JSONObject item = assets.optJSONObject(i);
             if (item == null) continue;
-            String name = item.optString("name", "");
-            String lower = name.toLowerCase(Locale.ROOT);
-            if (abi != null && !abi.isEmpty() && lower.equals(("cxwlauncher-" + abi + ".apk").toLowerCase(Locale.ROOT))) {
-                return fromAsset(item, version);
+            String lower = item.optString("name", "").toLowerCase(Locale.ROOT);
+            int score = -1;
+            if (hasAbi && (lower.equals("cxwlauncher-" + abiLower + ".apk")
+                    || (!v.isEmpty() && lower.equals("cxwlauncher-" + abiLower + "-" + v + ".apk")))) {
+                score = 0;
+            } else if (lower.equals("cxwlauncher-universal.apk")
+                    || (!v.isEmpty() && lower.equals("cxwlauncher-universal-" + v + ".apk"))) {
+                score = 1;
+            } else if (hasAbi && !v.isEmpty() && lower.equals("cxwlauncher-" + abiLower + "-" + v + "-debug.apk")) {
+                score = 2;
+            } else if (!v.isEmpty() && lower.equals("cxwlauncher-universal-" + v + "-debug.apk")) {
+                score = 3;
             }
-            if ("cxwlauncher-universal.apk".equals(lower)) universal = fromAsset(item, version);
+            if (score >= 0 && score < bestScore) {
+                bestScore = score;
+                best = fromAsset(item, version);
+                if (score == 0) break;
+            }
         }
-        return universal;
+        return best;
     }
 
     private void downloadUpdate() {

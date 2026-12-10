@@ -63,6 +63,21 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
+        // Desktop-style edition tabs + hero promo (landscape layout only;
+        // every view is null-guarded so the portrait layout is unaffected).
+        Button tabInstallations = view.findViewById(R.id.tab_installations);
+        if (tabInstallations != null) tabInstallations.setOnClickListener(v -> openVersionSelector());
+        Button tabMods = view.findViewById(R.id.tab_mods);
+        if (tabMods != null) tabMods.setOnClickListener(v -> Tools.swapFragment(requireActivity(), CxwModsFragment.class, "CXW_MODS", null));
+        Button tabRealms = view.findViewById(R.id.tab_realms);
+        if (tabRealms != null) tabRealms.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://www.minecraft.net/en-us/realms"));
+        Button tabSkins = view.findViewById(R.id.tab_skins);
+        if (tabSkins != null) tabSkins.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SelectAuthFragment.class, SelectAuthFragment.TAG, null));
+        Button tabPatch = view.findViewById(R.id.tab_patch);
+        if (tabPatch != null) tabPatch.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://www.minecraft.net/en-us/articles/java-patch-notes"));
+        Button promoNew = view.findViewById(R.id.cxw_promo_new);
+        if (promoNew != null) promoNew.setOnClickListener(v -> openVersionSelector());
+
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
@@ -120,6 +135,16 @@ public class MainMenuFragment extends Fragment {
     public void onResume() {
         super.onResume();
         mVersionSpinner.reloadProfiles();
+        // Like desktop: the "Your next world awaits" hero promo disappears
+        // automatically once at least one installation/profile exists.
+        View promo = getView() != null ? getView().findViewById(R.id.cxw_promo_card) : null;
+        if (promo != null) {
+            LauncherProfiles.load();
+            boolean hasProfiles = LauncherProfiles.mainProfileJson != null
+                    && LauncherProfiles.mainProfileJson.profiles != null
+                    && !LauncherProfiles.mainProfileJson.profiles.isEmpty();
+            promo.setVisibility(hasProfiles ? View.GONE : View.VISIBLE);
+        }
     }
 
     private void runInstallerWithConfirmation(boolean isCustomArgs) {
