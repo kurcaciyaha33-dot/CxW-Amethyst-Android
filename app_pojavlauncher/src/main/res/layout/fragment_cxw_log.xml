@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Log page (desktop LogPage equivalent): scrollable monospace game log. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cxw_bg"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <TextView
+        style="@style/TextAppearance.CxW.Heading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/cxw_settings_log" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/cxw_log_text"
+            style="@style/TextAppearance.CxW.LicenseMono"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/cxw_input_bg"
+            android:padding="12dp"
+            android:text="@string/cxw_log_empty"
+            android:textIsSelectable="true" />
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/cxw_log_share"
+            style="@style/Widget.CxW.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/main_share_logs" />
+
+        <Button
+            android:id="@+id/cxw_log_open"
+            style="@style/Widget.CxW.Button.Ghost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/cxw_inst_folder" />
+    </LinearLayout>
+</LinearLayout>

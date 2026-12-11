@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Installations page mirroring desktop InstallationsTab:
+     search + sort + version-type filters, rows with Play/Edit/Folder/Delete. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cxw_bg"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <TextView
+        style="@style/TextAppearance.CxW.Heading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/cxw_inst_title" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/cxw_inst_search"
+            style="@style/Widget.CxW.EditText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/cxw_inst_search_hint"
+            android:imeOptions="flagNoExtractUi"
+            android:inputType="text"
+            android:singleLine="true" />
+
+        <Spinner
+            android:id="@+id/cxw_inst_sort"
+            style="@style/Widget.CxW.Spinner"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <CheckBox
+            android:id="@+id/cxw_inst_f_release"
+            style="@style/Widget.CxW.CheckBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="@string/mcl_setting_veroption_release" />
+        <CheckBox
+            android:id="@+id/cxw_inst_f_snapshot"
+            style="@style/Widget.CxW.CheckBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/mcl_setting_veroption_snapshot" />
+        <CheckBox
+            android:id="@+id/cxw_inst_f_modded"
+            style="@style/Widget.CxW.CheckBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:checked="true"
+            android:text="Modded" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/cxw_inst_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/cxw_inst_empty"
+        style="@style/TextAppearance.CxW.Subtle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/cxw_inst_empty"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/cxw_inst_new"
+            style="@style/Widget.CxW.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cxw_inst_new" />
+
+        <Button
+            android:id="@+id/cxw_inst_install_mod"
+            style="@style/Widget.CxW.Button.Ghost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/cxw_inst_install_mod" />
+    </LinearLayout>
+</LinearLayout>

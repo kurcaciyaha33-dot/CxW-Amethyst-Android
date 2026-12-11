@@ -1,17 +1,12 @@
 package net.kdt.pojavlaunch.fragments;
 
 import static net.kdt.pojavlaunch.Tools.hasMods;
-import static net.kdt.pojavlaunch.Tools.openPath;
-import static net.kdt.pojavlaunch.Tools.runOnUiThread;
-import static net.kdt.pojavlaunch.Tools.shareLog;
 
-import android.app.Dialog;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
-import android.widget.Toast;
+import android.widget.ScrollView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,26 +15,19 @@ import androidx.fragment.app.Fragment;
 
 import com.kdt.mcgui.mcVersionSpinner;
 
-import net.kdt.pojavlaunch.CustomControlsActivity;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
-import net.kdt.pojavlaunch.modloaders.LWJGL3ifyUtils;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
-import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
 import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
-import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
-
-import java.io.File;
-import java.util.List;
 
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
 
     private mcVersionSpinner mVersionSpinner;
 
-    public MainMenuFragment(){
+    public MainMenuFragment() {
         super(R.layout.fragment_launcher);
     }
 
@@ -49,49 +37,49 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        Button mNewsButton = view.findViewById(R.id.news_button);
-        Button mDiscordButton = view.findViewById(R.id.discord_button);
-        Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
-        Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
-        Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
-        Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
-
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+        ScrollView homeScroll = view.findViewById(R.id.cxw_home_scroll);
 
-        // Desktop-style edition tabs + hero promo (landscape layout only;
-        // every view is null-guarded so the portrait layout is unaffected).
-        Button tabInstallations = view.findViewById(R.id.tab_installations);
-        if (tabInstallations != null) tabInstallations.setOnClickListener(v -> openVersionSelector());
-        Button tabMods = view.findViewById(R.id.tab_mods);
-        if (tabMods != null) tabMods.setOnClickListener(v -> Tools.swapFragment(requireActivity(), CxwModsFragment.class, "CXW_MODS", null));
-        Button tabRealms = view.findViewById(R.id.tab_realms);
-        if (tabRealms != null) tabRealms.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://www.minecraft.net/en-us/realms"));
-        Button tabSkins = view.findViewById(R.id.tab_skins);
-        if (tabSkins != null) tabSkins.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SelectAuthFragment.class, SelectAuthFragment.TAG, null));
-        Button tabPatch = view.findViewById(R.id.tab_patch);
-        if (tabPatch != null) tabPatch.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://www.minecraft.net/en-us/articles/java-patch-notes"));
-        Button promoNew = view.findViewById(R.id.cxw_promo_new);
-        if (promoNew != null) promoNew.setOnClickListener(v -> openVersionSelector());
-
-        mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
-        mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
-        mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
-        // Installing a mod JAR (GUI installer) works with any account type, like desktop.
-        mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
-        mInstallJarButton.setOnLongClickListener(v -> {
-            runInstallerWithConfirmation(true);
-            return true;
+        // Desktop Java Edition tabs (Play · Installations · Realms · Skins · Patch Notes · Mods).
+        // Former menu buttons moved to their desktop homes: Install JAR -> Installations
+        // page, Share logs/Open directory -> Log/Installations pages, Custom controls ->
+        // Settings > Control, Wiki/Discord -> About/What's New links.
+        Button tabPlay = view.findViewById(R.id.tab_play);
+        if (tabPlay != null) tabPlay.setOnClickListener(v -> {
+            if (homeScroll != null) homeScroll.fullScroll(View.FOCUS_UP);
         });
+        Button tabInstallations = view.findViewById(R.id.tab_installations);
+        if (tabInstallations != null) tabInstallations.setOnClickListener(v -> Tools.swapFragment(
+                requireActivity(), CxwInstallationsFragment.class, CxwInstallationsFragment.TAG, null));
+        Button tabMods = view.findViewById(R.id.tab_mods);
+        if (tabMods != null) tabMods.setOnClickListener(v -> Tools.swapFragment(
+                requireActivity(), CxwModsFragment.class, "CXW_MODS", null));
+        Button tabRealms = view.findViewById(R.id.tab_realms);
+        if (tabRealms != null) tabRealms.setOnClickListener(v -> Tools.swapFragment(
+                requireActivity(), CxwInfoFragment.class, CxwInfoFragment.TAG,
+                CxwInfoFragment.newInstance(R.string.cxw_page_realms_title, R.string.cxw_page_realms_body,
+                        R.string.cxw_page_realms_btn, "https://www.minecraft.net/en-us/realms").getArguments()));
+        Button tabSkins = view.findViewById(R.id.tab_skins);
+        if (tabSkins != null) tabSkins.setOnClickListener(v -> Tools.swapFragment(
+                requireActivity(), CxwSkinsFragment.class, CxwSkinsFragment.TAG, null));
+        Button tabPatch = view.findViewById(R.id.tab_patch);
+        if (tabPatch != null) tabPatch.setOnClickListener(v -> Tools.swapFragment(
+                requireActivity(), CxwNewsFragment.class, CxwNewsFragment.TAG,
+                CxwNewsFragment.newInstance("javaPatchNotes.json", R.string.cxw_patch_title).getArguments()));
+        Button promoNew = view.findViewById(R.id.cxw_promo_new);
+        if (promoNew != null) promoNew.setOnClickListener(v -> Tools.swapFragment(
+                requireActivity(), CxwInstallationsFragment.class, CxwInstallationsFragment.TAG, null));
+
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
         mPlayButton.setOnClickListener(v -> {
-            if (Tools.hasMods("sodium") && !(LauncherPreferences.DEFAULT_PREF.getBoolean("sodium_override", false))) {
-                AlertDialog sodiumWarningDialog = new AlertDialog.Builder(requireContext())
+            if (hasMods("sodium") && !(LauncherPreferences.DEFAULT_PREF.getBoolean("sodium_override", false))) {
+                AlertDialog sodiumWarningDialog = new AlertDialog.Builder(requireContext(), R.style.CxwAlertDialog)
                         .setTitle(R.string.sodium_warning_title)
                         .setMessage(R.string.sodium_warning_message)
-                        .setNeutralButton(R.string.delete_sodium, (d,w)-> {
+                        .setNeutralButton(R.string.delete_sodium, (d, w) -> {
                             Tools.deleteSodiumMods();
                             ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);
                         })
@@ -99,25 +87,6 @@ public class MainMenuFragment extends Fragment {
                 sodiumWarningDialog.show();
             } else ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);
         });
-
-        mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
-
-        mOpenDirectoryButton.setOnClickListener((v) -> openPath(v.getContext(), getCurrentProfileDirectory(), false));
-
-
-        mNewsButton.setOnLongClickListener((v)->{
-            Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
-            return true;
-        });
-    }
-
-    private File getCurrentProfileDirectory() {
-        String currentProfile = LauncherPreferences.DEFAULT_PREF.getString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, null);
-        if(!Tools.isValidString(currentProfile)) return new File(Tools.DIR_GAME_NEW);
-        LauncherProfiles.load();
-        MinecraftProfile profileObject = LauncherProfiles.mainProfileJson.profiles.get(currentProfile);
-        if(profileObject == null) return new File(Tools.DIR_GAME_NEW);
-        return Tools.getGameDirPath(profileObject);
     }
 
     @Override
@@ -134,12 +103,5 @@ public class MainMenuFragment extends Fragment {
                     && !LauncherProfiles.mainProfileJson.profiles.isEmpty();
             promo.setVisibility(hasProfiles ? View.GONE : View.VISIBLE);
         }
-    }
-
-    private void runInstallerWithConfirmation(boolean isCustomArgs) {
-        if (ProgressKeeper.getTaskCount() == 0)
-            Tools.installMod(requireActivity(), isCustomArgs);
-        else
-            Toast.makeText(requireContext(), R.string.tasks_ongoing, Toast.LENGTH_LONG).show();
     }
 }

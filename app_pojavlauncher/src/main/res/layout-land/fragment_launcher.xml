@@ -1,271 +1,221 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- CxW Java Edition page (landscape): hero + promo, edition tabs, info strip,
+     and the desktop-style play bar (instance selector + edit + Play). -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/fragment_menu_main"
-    android:gravity="top"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:orientation="vertical"
-    android:background="@color/background_app">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cxw_bg">
 
     <ScrollView
+        android:id="@+id/cxw_home_scroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@id/_background_display_view"
+        app:layout_constraintBottom_toTopOf="@id/cxw_play_bar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
             <FrameLayout
                 android:id="@+id/cxw_hero"
                 android:layout_width="match_parent"
-                android:layout_height="190dp"
-                app:layout_constraintTop_toTopOf="parent">
+                android:layout_height="190dp">
+
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="Minecraft Java Edition artwork"
+                    android:contentDescription="@string/cxw_nav_java"
                     android:scaleType="centerCrop"
                     android:src="@drawable/cxw_java_banner" />
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/cxw_banner_gradient" />
-                <!-- Desktop-style promo card over the hero. Hidden by
+                <!-- Desktop promo card over the hero. Hidden by
                      MainMenuFragment once any profile/installation exists. -->
                 <LinearLayout
                     android:id="@+id/cxw_promo_card"
-                    android:layout_width="230dp"
+                    android:layout_width="252dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top|end"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
-                    android:background="#E6171717"
+                    android:background="@drawable/cxw_hero_promo"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="16dp">
                     <TextView
+                        style="@style/TextAppearance.CxW.Eyebrow"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:letterSpacing="0.08"
-                        android:text="MINECRAFT: JAVA EDITION"
-                        android:textColor="@color/secondary_text"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
+                        android:text="@string/cxw_nav_java" />
                     <TextView
+                        style="@style/TextAppearance.CxW.Heading"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Your next world awaits"
-                        android:textColor="@color/primary_text"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:text="@string/cxw_home_promo_title" />
                     <TextView
+                        style="@style/TextAppearance.CxW.Subtle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Create an installation, choose a version, and jump back into your worlds."
-                        android:textColor="@color/secondary_text"
-                        android:textSize="12sp" />
+                        android:text="@string/cxw_home_promo_body" />
                     <Button
                         android:id="@+id/cxw_promo_new"
+                        style="@style/Widget.CxW.Button.Primary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:background="@drawable/cxw_tab_button"
-                        android:text="NEW INSTALLATION"
-                        android:textColor="@color/primary_text" />
+                        android:text="@string/cxw_inst_new" />
                 </LinearLayout>
                 <TextView
+                    style="@style/TextAppearance.CxW.BannerTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|start"
                     android:layout_marginStart="18dp"
                     android:layout_marginBottom="14dp"
-                    android:text="MINECRAFT"
-                    android:textColor="@color/primary_text"
-                    android:textSize="26sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/minecraft_ten" />
+                    android:text="MINECRAFT" />
             </FrameLayout>
 
             <!-- Edition tabs, same set/order as the desktop Java page.
-                 Horizontally scrollable so all six tabs stay reachable on
-                 narrow landscape phones instead of clipping Mods off. -->
+                 Horizontally scrollable so all six tabs stay reachable. -->
             <HorizontalScrollView
                 android:id="@+id/cxw_edition_tabs_scroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:scrollbars="none"
-                app:layout_constraintTop_toBottomOf="@id/cxw_hero">
+                android:scrollbars="none">
 
-            <LinearLayout
-                android:id="@+id/cxw_edition_tabs"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:paddingStart="12dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="12dp">
-                <Button
-                    android:id="@+id/tab_play"
-                    style="@style/CxwContentTab"
-                    android:text="Play" />
-                <Button
-                    android:id="@+id/tab_installations"
-                    style="@style/CxwContentTab"
-                    android:text="Installations" />
-                <Button
-                    android:id="@+id/tab_realms"
-                    style="@style/CxwContentTab"
-                    android:text="Realms" />
-                <Button
-                    android:id="@+id/tab_skins"
-                    style="@style/CxwContentTab"
-                    android:text="Skins" />
-                <Button
-                    android:id="@+id/tab_patch"
-                    style="@style/CxwContentTab"
-                    android:text="Patch Notes" />
-                <Button
-                    android:id="@+id/tab_mods"
-                    style="@style/CxwContentTab"
-                    android:text="Mods" />
-            </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/cxw_edition_tabs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp">
+                    <Button
+                        android:id="@+id/tab_play"
+                        style="@style/CxwContentTab"
+                        android:text="Play" />
+                    <Button
+                        android:id="@+id/tab_installations"
+                        style="@style/CxwContentTab"
+                        android:text="@string/cxw_inst_title" />
+                    <Button
+                        android:id="@+id/tab_realms"
+                        style="@style/CxwContentTab"
+                        android:text="Realms" />
+                    <Button
+                        android:id="@+id/tab_skins"
+                        style="@style/CxwContentTab"
+                        android:text="Skins" />
+                    <Button
+                        android:id="@+id/tab_patch"
+                        style="@style/CxwContentTab"
+                        android:text="Patch Notes" />
+                    <Button
+                        android:id="@+id/tab_mods"
+                        style="@style/CxwContentTab"
+                        android:text="Mods" />
+                </LinearLayout>
             </HorizontalScrollView>
 
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/center_guideline"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.5"/>
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/news_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="0dp"
-                android:drawableStart="@drawable/ic_menu_news"
-                android:text="@string/mcl_tab_wiki"
-                app:layout_constraintTop_toBottomOf="@id/cxw_edition_tabs_scroll"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/social_divider"/>
-            <View
-                android:id="@+id/social_divider"
-                style="@style/LauncherFragment_Divider"
-                android:layout_marginVertical="@dimen/padding_heavy"
-                app:layout_constraintTop_toTopOf="@id/news_button"
-                app:layout_constraintStart_toStartOf="@id/center_guideline"
-                app:layout_constraintEnd_toEndOf="@id/center_guideline"
-                app:layout_constraintBottom_toBottomOf="@id/news_button"/>
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/discord_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="0dp"
-                android:drawableStart="@drawable/ic_discord"
-                android:text="@string/mcl_button_discord"
-                app:layout_constraintTop_toBottomOf="@id/cxw_edition_tabs_scroll"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/social_divider"/>
-
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/custom_control_button"
-                style="@style/LauncherMenuButton.Universal"
+            <!-- Info strip under the hero, like desktop Java Play page. -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:drawableStart="@drawable/ic_menu_custom_controls"
-                android:text="@string/mcl_option_customcontrol"
-                app:layout_constraintTop_toBottomOf="@id/news_button"/>
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="24dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="20dp">
 
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/install_jar_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:drawableStart="@drawable/ic_menu_install_jar"
-                android:text="@string/main_install_jar_file"
-                app:layout_constraintTop_toBottomOf="@id/custom_control_button"
-                tools:layout_editor_absoluteX="0dp" />
+                <TextView
+                    style="@style/TextAppearance.CxW.Subtle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/cxw_home_platforms" />
 
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/share_logs_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:drawableStart="@android:drawable/ic_menu_share"
-                android:text="@string/main_share_logs"
-                app:layout_constraintTop_toBottomOf="@id/install_jar_button" />
+                <LinearLayout
+                    android:layout_width="260dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:background="@drawable/cxw_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
 
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/open_files_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:drawableStart="@drawable/ic_folder"
-                android:text="@string/mcl_button_open_directory"
-
-                app:layout_constraintTop_toBottomOf="@id/share_logs_button" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                    <TextView
+                        style="@style/TextAppearance.CxW.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:text="@string/cxw_home_included_title" />
+                    <TextView
+                        style="@style/TextAppearance.CxW.Subtle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/cxw_home_included_body" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
     </ScrollView>
 
-
-
-
-    <com.kdt.mcgui.mcVersionSpinner
-        android:id="@+id/mc_version_spinner"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_32sdp"
-        android:layout_marginStart="8dp"
-        android:layout_marginBottom="8dp"
-
-        android:background="@android:color/transparent"
-        android:drawableEnd="@drawable/spinner_arrow"
-        app:drawableEndPadding="@dimen/_1sdp"
-        app:drawableEndSize="@dimen/_12sdp"
-
-        app:drawableStartIntegerScaling="true"
-        app:drawableStartSize="@dimen/_36sdp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/edit_profile_button"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <ImageButton
-        android:id="@+id/edit_profile_button"
-        android:layout_width="@dimen/_32sdp"
-        android:layout_height="0dp"
-        android:layout_marginEnd="@dimen/_8sdp"
-
-        android:background="?android:attr/selectableItemBackground"
-        android:src="@drawable/ic_edit_profile"
-        app:layout_constraintBottom_toBottomOf="@+id/mc_version_spinner"
-        app:layout_constraintEnd_toStartOf="@+id/play_button"
-        app:layout_constraintTop_toTopOf="@+id/mc_version_spinner" />
-
-
-    <!-- This view is for cosmetic purpose only -->
-    <View
-        android:id="@+id/_background_display_view"
+    <!-- Desktop #playBar: instance selector (left), Play (center-right), edit. -->
+    <LinearLayout
+        android:id="@+id/cxw_play_bar"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="-8dp"
-        android:background="@color/background_bottom_bar"
-
-        android:translationZ="-1dp"
-        app:layout_constraintTop_toTopOf="@id/mc_version_spinner" />
-
-    <com.kdt.mcgui.MineButton
-        android:id="@+id/play_button"
-        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@color/cxw_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="parent">
 
+        <com.kdt.mcgui.mcVersionSpinner
+            android:id="@+id/mc_version_spinner"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/cxw_touch_min"
+            android:layout_weight="1"
+            android:background="@drawable/cxw_card"
+            android:drawableEnd="@drawable/spinner_arrow"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/cxw_text"
+            app:drawableEndPadding="@dimen/_1sdp"
+            app:drawableEndSize="@dimen/_12sdp"
+            app:drawableStartIntegerScaling="true"
+            app:drawableStartSize="@dimen/_36sdp" />
 
-        android:layout_marginEnd="@dimen/_8sdp"
-        android:text="@string/main_play"
-        android:textAllCaps="true"
-        app:layout_constraintBottom_toBottomOf="@+id/mc_version_spinner"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/mc_version_spinner" />
+        <ImageButton
+            android:id="@+id/edit_profile_button"
+            android:layout_width="@dimen/cxw_touch_min"
+            android:layout_height="@dimen/cxw_touch_min"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/cxw_btn_secondary"
+            android:contentDescription="@string/cxw_inst_edit"
+            android:padding="12dp"
+            android:src="@drawable/ic_edit_profile" />
 
+        <Button
+            android:id="@+id/play_button"
+            style="@style/Widget.CxW.Button.Play"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="@string/main_play" />
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
-

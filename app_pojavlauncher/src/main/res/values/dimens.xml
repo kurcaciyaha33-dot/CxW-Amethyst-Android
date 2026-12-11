@@ -36,8 +36,17 @@
          compact mode below 1120px window width. -->
     <dimen name="cxw_sidebar_width">168dp</dimen>
     <dimen name="cxw_card_radius">4dp</dimen>
-    <dimen name="cxw_nav_button_min_height">42dp</dimen>
+    <dimen name="cxw_nav_button_min_height">56dp</dimen>
     <dimen name="cxw_play_button_height">48dp</dimen>
+    <dimen name="cxw_touch_min">48dp</dimen>
+    <dimen name="cxw_space_xsmall">4dp</dimen>
+    <dimen name="cxw_space_small">8dp</dimen>
+    <dimen name="cxw_space_medium">12dp</dimen>
+    <dimen name="cxw_space_large">16dp</dimen>
+    <dimen name="cxw_space_xlarge">24dp</dimen>
+    <dimen name="cxw_profile_button_height">64dp</dimen>
+    <dimen name="cxw_icon_size">24dp</dimen>
+    <dimen name="cxw_input_min_height">48dp</dimen>
     <!-- Misc paddings -->
     <dimen name="profile_editor_image_padding">@dimen/padding_small</dimen>
 </resources>

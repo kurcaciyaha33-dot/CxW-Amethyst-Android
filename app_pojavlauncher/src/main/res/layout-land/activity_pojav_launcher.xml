@@ -1,24 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
-    android:background="@color/background_app">
+    android:background="@color/cxw_bg">
 
-    <!-- Sidebar mirrors the desktop launcher: account on top, edition
-         entries in desktop order, What's New / Settings pinned to the
-         bottom, version label last. Installations and Mods are tabs
-         inside the Java Edition page (see fragment_launcher), as on
-         desktop, rather than sidebar entries. -->
+    <!-- CxW sidebar (desktop parity): account profile button on top, edition
+         entries in desktop order with icons, What's New / Settings pinned to
+         the bottom, version label last. Landscape-only by design decision;
+         compact width below 600dp mirrors desktop compact mode. -->
     <LinearLayout
         android:id="@+id/cxw_sidebar"
         android:layout_width="@dimen/cxw_sidebar_width"
         android:layout_height="match_parent"
-        android:background="@color/sidebar_background">
+        android:background="@color/cxw_sidebar">
 
-    <!-- Scrollable so short landscape screens (phones) never clip
-         Settings/version; fillViewport keeps the bottom-pinned
-         What's New / Settings group at the bottom when content fits. -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -30,56 +27,62 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="12dp"
-        android:paddingTop="20dp"
+        android:paddingTop="16dp"
         android:paddingEnd="12dp"
         android:paddingBottom="10dp">
 
         <com.kdt.mcgui.mcAccountSpinner
             android:id="@+id/account_spinner"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_42sdp"
-            android:dropDownWidth="wrap_content"
-            android:dropDownVerticalOffset="@dimen/_42sdp" />
+            android:layout_height="@dimen/cxw_profile_button_height"
+            android:background="@drawable/cxw_card"
+            android:dropDownWidth="@dimen/cxw_sidebar_width"
+            android:dropDownVerticalOffset="@dimen/cxw_profile_button_height"
+            android:paddingStart="10dp"
+            android:paddingEnd="6dp" />
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="14dp"
             android:layout_marginBottom="12dp"
-            android:background="#383838" />
+            android:background="#090909" />
 
         <Button
             android:id="@+id/nav_home"
             style="@style/CxwNavigationButton"
-            android:background="@drawable/cxw_nav_button"
-            android:text="Home" />
+            android:drawableStart="@drawable/ic_cxw_home"
+            android:text="@string/cxw_nav_home" />
         <Button
             android:id="@+id/nav_play"
             style="@style/CxwNavigationButton"
-            android:background="@drawable/cxw_nav_button"
-            android:text="Minecraft: Java Edition" />
+            android:drawableStart="@drawable/ic_cxw_grass"
+            android:text="@string/cxw_nav_java" />
         <Button
             android:id="@+id/nav_rust"
-            style="@style/CxwNavigationButton.Disabled"
-            android:enabled="false"
-            android:text="Java Edition (Rust Rewrite)" />
+            style="@style/CxwNavigationButton"
+            android:drawableStart="@drawable/ic_cxw_grass"
+            android:text="@string/cxw_nav_rust" />
         <Button
             android:id="@+id/nav_bedrock"
             style="@style/CxwNavigationButton"
-            android:background="@drawable/cxw_nav_button"
-            android:text="Minecraft for Windows" />
+            android:drawableStart="@drawable/ic_cxw_dirt"
+            android:text="@string/cxw_nav_bedrock" />
         <Button
             android:id="@+id/nav_dungeons2"
-            style="@style/CxwNavigationButton.Disabled"
-            android:text="Minecraft Dungeons II" />
+            style="@style/CxwNavigationButton"
+            android:drawableStart="@drawable/ic_cxw_dungeons2"
+            android:text="@string/cxw_nav_dungeons2" />
         <Button
             android:id="@+id/nav_dungeons"
-            style="@style/CxwNavigationButton.Disabled"
-            android:text="Minecraft Dungeons" />
+            style="@style/CxwNavigationButton"
+            android:drawableStart="@drawable/ic_cxw_dungeons"
+            android:text="@string/cxw_nav_dungeons" />
         <Button
             android:id="@+id/nav_legends"
-            style="@style/CxwNavigationButton.Disabled"
-            android:text="Minecraft Legends" />
+            style="@style/CxwNavigationButton"
+            android:drawableStart="@drawable/ic_cxw_legends"
+            android:text="@string/cxw_nav_legends" />
 
         <View
             android:layout_width="match_parent"
@@ -89,22 +92,21 @@
         <Button
             android:id="@+id/nav_news"
             style="@style/CxwNavigationButton"
-            android:background="@drawable/cxw_nav_button"
-            android:text="What's New" />
+            android:drawableStart="@drawable/ic_cxw_news"
+            android:text="@string/cxw_nav_news" />
         <Button
             android:id="@+id/nav_settings"
             style="@style/CxwNavigationButton"
-            android:background="@drawable/cxw_nav_button"
-            android:text="Settings" />
+            android:drawableStart="@drawable/ic_cxw_settings"
+            android:text="@string/cxw_nav_settings" />
         <TextView
             android:id="@+id/cxw_version"
+            style="@style/TextAppearance.CxW.Meta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingStart="12dp"
             android:paddingTop="8dp"
-            android:text="@string/cxw_version"
-            android:textColor="@color/secondary_text"
-            android:textSize="11sp" />
+            android:text="@string/cxw_version" />
     </LinearLayout>
     </ScrollView>
     </LinearLayout>
@@ -113,7 +115,7 @@
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:background="@color/background_app">
+        android:background="@color/cxw_bg">
 
         <!-- Kept (hidden) for the existing settings/home toggle logic in
              LauncherActivity; desktop puts Settings in the sidebar. -->

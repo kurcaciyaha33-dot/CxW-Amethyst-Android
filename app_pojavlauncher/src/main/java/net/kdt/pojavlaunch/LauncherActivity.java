@@ -40,6 +40,11 @@ import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
 import net.kdt.pojavlaunch.extra.ExtraListener;
+import net.kdt.pojavlaunch.fragments.CxwBedrockFragment;
+import net.kdt.pojavlaunch.fragments.CxwInfoFragment;
+import net.kdt.pojavlaunch.fragments.CxwInstallationsFragment;
+import net.kdt.pojavlaunch.fragments.CxwJavaSetupFragment;
+import net.kdt.pojavlaunch.fragments.CxwNewsFragment;
 import net.kdt.pojavlaunch.fragments.MainMenuFragment;
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
 import net.kdt.pojavlaunch.fragments.CxwModsFragment;
@@ -153,6 +158,10 @@ public class LauncherActivity extends BaseActivity {
                     mOpenInstallationsAfterHome = false;
                     ((MainMenuFragment) f).openVersionSelector();
                 }
+            } else if (f instanceof CxwInstallationsFragment) {
+                setSelectedNavigation(R.id.nav_play);
+            } else if (f instanceof CxwNewsFragment) {
+                setSelectedNavigation(R.id.nav_news);
             } else if (f instanceof LauncherPreferenceFragment) {
                 setSelectedNavigation(R.id.nav_settings);
             }
@@ -342,6 +351,11 @@ public class LauncherActivity extends BaseActivity {
         );
         getWindow().setBackgroundDrawable(null);
         bindViews();
+        // First-run Java setup (desktop JavaSetupDialog equivalent): shown only
+        // when no usable runtime is installed yet and the user has not skipped it.
+        if (CxwJavaSetupFragment.needsSetup()) {
+            Tools.swapFragment(this, CxwJavaSetupFragment.class, CxwJavaSetupFragment.TAG, null);
+        }
         checkNotificationPermission();
         mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
@@ -371,7 +385,6 @@ public class LauncherActivity extends BaseActivity {
         super.onResume();
         ContextExecutor.setActivity(this);
         mInstallTracker.attach();
-        refreshBedrockNavigation();
     }
 
     @Override
@@ -512,10 +525,15 @@ public class LauncherActivity extends BaseActivity {
     private void bindCxwNavigation() {
         // Sidebar order/labels mirror the desktop launcher exactly.
         // Installations and Mods live as tabs inside the Java Edition
-        // page (see MainMenuFragment), like on desktop.
+        // page (see MainMenuFragment), like on desktop. Bedrock on Android
+        // is the Play Store game (com.mojang.minecraftpe), not "for Windows".
         Button home = findViewById(R.id.nav_home);
         Button play = findViewById(R.id.nav_play);
+        Button rust = findViewById(R.id.nav_rust);
         Button bedrock = findViewById(R.id.nav_bedrock);
+        Button dungeons2 = findViewById(R.id.nav_dungeons2);
+        Button dungeons = findViewById(R.id.nav_dungeons);
+        Button legends = findViewById(R.id.nav_legends);
         Button news = findViewById(R.id.nav_news);
         Button settings = findViewById(R.id.nav_settings);
 
@@ -527,17 +545,37 @@ public class LauncherActivity extends BaseActivity {
             setSelectedNavigation(R.id.nav_play);
             Tools.backToMainMenu(this);
         });
-        if (bedrock != null) {
-            refreshBedrockNavigation();
-            bedrock.setOnClickListener(v -> openMinecraftForAndroid());
-            bedrock.setOnLongClickListener(v -> {
-                openMinecraftPlayStore();
-                return true;
-            });
-        }
+        if (rust != null) rust.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_rust);
+            Tools.swapFragment(this, CxwInfoFragment.class, CxwInfoFragment.TAG,
+                    CxwInfoFragment.newInstance(R.string.cxw_nav_rust, R.string.cxw_page_rust_body,
+                            R.string.cxw_page_rust_btn, "https://github.com/kurcaciyaha33-dot/CxW-Launcher").getArguments());
+        });
+        if (bedrock != null) bedrock.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_bedrock);
+            Tools.swapFragment(this, CxwBedrockFragment.class, CxwBedrockFragment.TAG, null);
+        });
+        if (dungeons2 != null) dungeons2.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_dungeons2);
+            Tools.swapFragment(this, CxwInfoFragment.class, CxwInfoFragment.TAG,
+                    CxwInfoFragment.newInstance(R.string.cxw_nav_dungeons2, R.string.cxw_page_dungeons2_body,
+                            R.string.cxw_page_store_btn, "https://www.minecraft.net/en-us/about-dungeons-ii").getArguments());
+        });
+        if (dungeons != null) dungeons.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_dungeons);
+            Tools.swapFragment(this, CxwInfoFragment.class, CxwInfoFragment.TAG,
+                    CxwInfoFragment.newInstance(R.string.cxw_nav_dungeons, R.string.cxw_page_dungeons_body,
+                            R.string.cxw_page_store_btn, "https://www.minecraft.net/en-us/about-dungeons").getArguments());
+        });
+        if (legends != null) legends.setOnClickListener(v -> {
+            setSelectedNavigation(R.id.nav_legends);
+            Tools.swapFragment(this, CxwInfoFragment.class, CxwInfoFragment.TAG,
+                    CxwInfoFragment.newInstance(R.string.cxw_nav_legends, R.string.cxw_page_legends_body,
+                            R.string.cxw_page_store_btn, "https://www.minecraft.net/en-us/about-legends").getArguments());
+        });
         if (news != null) news.setOnClickListener(v -> {
             setSelectedNavigation(R.id.nav_news);
-            Tools.openURL(this, "https://www.minecraft.net/en-us/articles");
+            Tools.swapFragment(this, CxwNewsFragment.class, CxwNewsFragment.TAG, null);
         });
         if (settings != null) settings.setOnClickListener(v -> {
             setSelectedNavigation(R.id.nav_settings);
@@ -552,36 +590,11 @@ public class LauncherActivity extends BaseActivity {
     }
 
     private void setSelectedNavigation(int selectedId) {
-        int[] ids = {R.id.nav_home, R.id.nav_play, R.id.nav_rust, R.id.nav_bedrock, R.id.nav_news, R.id.nav_settings};
+        int[] ids = {R.id.nav_home, R.id.nav_play, R.id.nav_rust, R.id.nav_bedrock,
+                R.id.nav_dungeons2, R.id.nav_dungeons, R.id.nav_legends, R.id.nav_news, R.id.nav_settings};
         for (int id : ids) {
             View item = findViewById(id);
             if (item != null) item.setSelected(id == selectedId);
-        }
-    }
-
-    private void refreshBedrockNavigation() {
-        Button bedrock = findViewById(R.id.nav_bedrock);
-        if (bedrock == null) return;
-        bedrock.setText(getPackageManager().getLaunchIntentForPackage("com.mojang.minecraftpe") == null
-                ? "Install Minecraft for Windows" : "Minecraft for Windows");
-    }
-
-    private void openMinecraftForAndroid() {
-        Intent launch = getPackageManager().getLaunchIntentForPackage("com.mojang.minecraftpe");
-        if (launch != null) {
-            startActivity(launch);
-        } else {
-            openMinecraftPlayStore();
-        }
-    }
-
-    private void openMinecraftPlayStore() {
-        Uri playStore = Uri.parse("market://details?id=com.mojang.minecraftpe");
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, playStore));
-        } catch (Exception ignored) {
-            startActivity(new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://play.google.com/store/apps/details?id=com.mojang.minecraftpe")));
         }
     }
 }

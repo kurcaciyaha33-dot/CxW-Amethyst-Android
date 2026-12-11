@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minecraft Bedrock entry: plays the installed Android game, otherwise
+     opens its official Google Play listing. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cxw_bg"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cxw_card"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="@string/cxw_nav_bedrock"
+            android:src="@drawable/ic_cxw_dirt" />
+
+        <TextView
+            style="@style/TextAppearance.CxW.Heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="@string/cxw_nav_bedrock" />
+
+        <TextView
+            android:id="@+id/cxw_bedrock_status"
+            style="@style/TextAppearance.CxW.Subtle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="6dp" />
+
+        <TextView
+            style="@style/TextAppearance.CxW.Subtle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/cxw_bedrock_body" />
+
+        <Button
+            android:id="@+id/cxw_bedrock_action"
+            style="@style/Widget.CxW.Button.Play"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp" />
+
+        <Button
+            android:id="@+id/cxw_bedrock_store"
+            style="@style/Widget.CxW.Button.Ghost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:text="@string/cxw_bedrock_store" />
+    </LinearLayout>
+</ScrollView>
