@@ -56,7 +56,7 @@ def getVersionName = {
 
 // Fallback when RELEASE_VERSION is unset (local builds). Keep in sync with
 // APP_VERSION in the root config.py of the CxW Launcher repository.
-def cxwFallbackVersion = "2.23.11.2"
+def cxwFallbackVersion = "2.23.11.4"
 
 def cxwReleaseVersion = {
     String releaseVersion = System.getenv("RELEASE_VERSION") ?: ""
