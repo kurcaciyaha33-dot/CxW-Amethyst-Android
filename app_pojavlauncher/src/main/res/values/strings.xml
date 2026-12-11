@@ -576,7 +576,7 @@
     <!-- CxW navigation + rebuilt screens (desktop parity) -->
     <string name="cxw_nav_home">Home</string>
     <string name="cxw_nav_java">Minecraft: Java Edition</string>
-    <string name="cxw_nav_rust">Java Edition (Rust Rewrite)</string>
+    <string name="cxw_nav_rust">Minecraft: Rust Edition</string>
     <string name="cxw_nav_bedrock">Minecraft Bedrock</string>
     <string name="cxw_nav_dungeons2">Minecraft Dungeons II</string>
     <string name="cxw_nav_dungeons">Minecraft Dungeons</string>
@@ -588,8 +588,8 @@
     <string name="cxw_bedrock_not_installed">Not installed on this device yet</string>
     <string name="cxw_bedrock_play">Play</string>
     <string name="cxw_bedrock_store">View on Google Play</string>
-    <string name="cxw_page_rust_body">Minecraft: Java Edition rewritten in Rust — one native executable, no JVM. The Android build does not include the Rust engine yet; use the desktop app to try the native rewrite.</string>
-    <string name="cxw_page_rust_btn">About the Rust rewrite</string>
+    <string name="cxw_page_rust_body">Minecraft: Rust Edition is Horizon — Minecraft 26.3 rewritten in Rust. Download the official game build (Windows x64, Linux x86_64, macOS Apple Silicon) from GitHub Releases; it requires your own copy of Minecraft: Java Edition 26.3. There is no native Android build yet.</string>
+    <string name="cxw_page_rust_btn">Download from GitHub</string>
     <string name="cxw_page_dungeons2_body">Minecraft Dungeons II cannot be launched from CxW Launcher. Install and play it through its official store page.</string>
     <string name="cxw_page_dungeons_body">Minecraft Dungeons cannot be launched from CxW Launcher. Install and play it through its official store page.</string>
     <string name="cxw_page_legends_body">Minecraft Legends cannot be launched from CxW Launcher. Install and play it through its official store page.</string>
