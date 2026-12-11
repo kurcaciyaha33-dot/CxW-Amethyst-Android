@@ -490,7 +490,7 @@
     <string name="cxw_bedrock_not_installed">Belum terpasang di perangkat ini</string>
     <string name="cxw_bedrock_play">Mainkan</string>
     <string name="cxw_bedrock_store">Lihat di Google Play</string>
-    <string name="cxw_page_rust_body">Minecraft: Rust Edition adalah Horizon — Minecraft 26.3 ditulis ulang dalam Rust. Ambil build Elyhorizon (Windows x64, Linux x86_64, macOS) dengan dukungan login Ely.by dari GitHub Releases; butuh salinan Minecraft: Java Edition 26.3 milikmu sendiri. Belum ada build native Android.</string>
+    <string name="cxw_page_rust_body">Minecraft: Rust Edition adalah Minecraft 26.3 yang ditulis ulang dalam Rust. Unduh build (Windows x64, Linux x86_64, macOS) dengan dukungan login Ely.by dari GitHub Releases; butuh salinan Minecraft: Java Edition 26.3 milikmu sendiri. Belum ada build native Android.</string>
     <string name="cxw_page_rust_btn">Unduh dari GitHub</string>
     <string name="cxw_page_dungeons2_body">Minecraft Dungeons II tidak bisa diluncurkan dari CxW Launcher. Pasang dan mainkan lewat halaman store resminya.</string>
     <string name="cxw_page_dungeons_body">Minecraft Dungeons tidak bisa diluncurkan dari CxW Launcher. Pasang dan mainkan lewat halaman store resminya.</string>
