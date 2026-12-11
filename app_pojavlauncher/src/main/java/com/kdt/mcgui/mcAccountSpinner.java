@@ -36,6 +36,7 @@ import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.authenticator.listener.DoneListener;
 import net.kdt.pojavlaunch.authenticator.listener.ErrorListener;
 import net.kdt.pojavlaunch.authenticator.listener.ProgressListener;
+import net.kdt.pojavlaunch.authenticator.elyby.ElybyBackgroundLogin;
 import net.kdt.pojavlaunch.authenticator.microsoft.PresentedException;
 import net.kdt.pojavlaunch.authenticator.microsoft.MicrosoftBackgroundLogin;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
@@ -131,11 +132,24 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         return false;
     };
 
+    /* Triggered when we need to perform Ely.by login */
+    private final ExtraListener<String[]> mElybyLoginListener = (key, value) -> {
+        mLoginBarPaint.setColor(getResources().getColor(R.color.minebutton_color));
+        ElybyBackgroundLogin.login(value[0], value[1], mProgressListener, mDoneListener, mErrorListener);
+        return false;
+    };
+
     /* Triggered when we need to perform mojang login */
     private final ExtraListener<String[]> mMojangLoginListener = (key, value) -> {
-        if(value[1].isEmpty()){ // Test mode
+        if(value[1].isEmpty()){ // Test mode (offline account)
             MinecraftAccount account = new MinecraftAccount();
             account.username = value[0];
+            // Same identity as desktop offline_login: consistent offline UUID, token "0".
+            account.profileId = MinecraftAccount.offlineUuid(value[0]);
+            account.accessToken = "0";
+            account.clientToken = "0";
+            account.isMicrosoft = false;
+            account.accountType = "offline";
             try {
                 account.save();
             }catch (IOException e){
@@ -161,6 +175,7 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
 
         ExtraCore.addExtraListener(ExtraConstants.MOJANG_LOGIN_TODO, mMojangLoginListener);
         ExtraCore.addExtraListener(ExtraConstants.MICROSOFT_LOGIN_TODO, mMicrosoftLoginListener);
+        ExtraCore.addExtraListener(ExtraConstants.ELYBY_LOGIN_TODO, mElybyLoginListener);
     }
 
 
@@ -285,6 +300,12 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         if(minecraftAccount.isLocal()) return;
 
         mLoginBarPaint.setColor(getResources().getColor(R.color.minebutton_color));
+        if(minecraftAccount.isElybyAccount()){
+            // Same as desktop: validate, refresh the Ely.by token when needed,
+            // and make sure authlib-injector is present for the launch javaagent.
+            ElybyBackgroundLogin.ensureValid(minecraftAccount, mProgressListener, mDoneListener, mErrorListener);
+            return;
+        }
         if(minecraftAccount.isMicrosoft){
             if(System.currentTimeMillis() > minecraftAccount.expiresAt){
                 // Perform login only if needed

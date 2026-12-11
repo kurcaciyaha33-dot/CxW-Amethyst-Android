@@ -86,7 +86,11 @@ public class MinecraftDownloader {
 
         sExecutorService.execute(() -> {
             try {
-                if(isLocalProfile || !isOnline) {
+                // CxW: account type must not gate downloads (desktop parity).
+                // Offline/Ely.by/Microsoft accounts all download game files when
+                // online; only a missing connection requires the version to
+                // already be installed.
+                if(!isOnline) {
                     String versionMessage = realVersion; // Use provided version unless we find its a modded instance
 
                     // See if provided version is a modded version and if that version depends on another jar, check for presence of both jar's .json.
@@ -105,8 +109,7 @@ public class MinecraftDownloader {
 
                         listener.onDownloadDone();
                     } catch (Exception e) {
-                        String tryagain = !isOnline ? "Please ensure you have an internet connection" : "Please try again on your Microsoft Account";
-                        Tools.showErrorRemote(versionMessage + " is not currently installed. "+ tryagain, e);
+                        Tools.showErrorRemote(versionMessage + " is not currently installed. Please ensure you have an internet connection, then try again.", e);
                     }
                 }else {
                 downloadGame(activity, version, realVersion);

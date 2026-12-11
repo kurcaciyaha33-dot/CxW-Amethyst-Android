@@ -102,6 +102,7 @@ public class MicrosoftBackgroundLogin {
                 acc.username = mcName;
                 acc.profileId = mcUuid;
                 acc.isMicrosoft = true;
+                acc.accountType = "microsoft";
                 acc.msaRefreshToken = msRefreshToken;
                 acc.expiresAt = expiresAt;
                 acc.updateSkinFace();

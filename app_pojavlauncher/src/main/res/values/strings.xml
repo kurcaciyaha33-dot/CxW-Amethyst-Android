@@ -535,5 +535,9 @@
     <string name="cxw_about_license_attribution">The Android component is based on PojavLauncher/Amethyst (LGPL-3.0); their original copyright notices are preserved in COPYING.LESSER and THIRD_PARTY_LICENSES.md.</string>
     <string name="cxw_about_license_missing">is missing from this package.</string>
     <string name="cxw_about_disclaimer">CxW Launcher is an independent community project and is not an official Minecraft/Mojang/Microsoft product.</string>
+    <string name="cxw_elyby_username_hint">Ely.by username or email</string>
+    <string name="cxw_elyby_password_hint">Password (2FA: password:token)</string>
+    <string name="cxw_elyby_login_label">Login Ely.by</string>
+    <string name="cxw_elyby_empty_fields">Fill in both the Ely.by username and password first.</string>
 
 </resources>

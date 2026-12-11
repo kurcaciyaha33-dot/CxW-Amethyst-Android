@@ -594,6 +594,15 @@ public final class Tools {
         }
         // We use a janky lwjgl setup. We don't want more people complaining it crashes.
         if (hasSodiumMod) javaArgList.add("-Dsodium.checks.issue2561=false");
+        // Ely.by accounts launch through authlib-injector, same as desktop launcher_auth.elyby_jvm_args().
+        if (minecraftAccount != null && minecraftAccount.isElybyAccount()) {
+            java.io.File authlibJar = net.kdt.pojavlaunch.authenticator.elyby.ElybyBackgroundLogin.authlibInjectorJar();
+            if (authlibJar.exists()) {
+                javaArgList.add("-javaagent:" + authlibJar.getAbsolutePath() + "=ely.by");
+            } else {
+                Log.w(Tools.APP_NAME, "authlib-injector.jar missing for Ely.by account; launching without it (multiplayer auth may fail)");
+            }
+        }
         javaArgList.add(versionInfo.mainClass);
         javaArgList.addAll(Arrays.asList(launchArgs));
         // ctx.appendlnToLog("full args: "+javaArgList.toString());
@@ -866,7 +875,10 @@ public final class Tools {
             // Minecraft 22w43a which adds chat reporting (and signing) was released on
             // 26th October 2022. So, if the date is not before that (meaning it is equal or higher)
             // change the userType to MSA to fix the missing signature
-            if(creationDate != null && !DateUtils.dateBefore(creationDate, 2022, 9, 26)) {
+            // "msa" user type requires a real Microsoft session; Offline/Ely.by
+            // accounts (authlib-injector) stay on "mojang", like the desktop launcher.
+            if(creationDate != null && !DateUtils.dateBefore(creationDate, 2022, 9, 26)
+                    && (profile.isMicrosoft || "microsoft".equals(profile.getAccountType()))) {
                 userType = "msa";
             }
         }catch (ParseException e) {

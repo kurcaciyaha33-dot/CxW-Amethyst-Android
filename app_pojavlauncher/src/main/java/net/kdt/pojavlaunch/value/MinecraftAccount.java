@@ -26,6 +26,9 @@ public class MinecraftAccount {
     public String username = "Steve";
     public String selectedVersion = "1.7.10";
     public boolean isMicrosoft = false;
+    // CxW: explicit account kind ("microsoft" | "elyby" | "offline").
+    // Null on legacy accounts; getAccountType() infers it for compatibility.
+    public String accountType;
     public String msaRefreshToken = "0";
     public String xuid;
     public long expiresAt;
@@ -47,6 +50,31 @@ public class MinecraftAccount {
 
     public boolean isLocal(){
         return accessToken.equals("0") && !username.startsWith("Demo.");
+    }
+
+    /** Effective account kind, mirroring desktop launcher_auth.py account types. */
+    public String getAccountType() {
+        if (accountType != null && !accountType.isEmpty()) return accountType;
+        if (isMicrosoft) return "microsoft";
+        if (isLocal() || isDemo()) return "offline";
+        return "microsoft"; // legacy online accounts were Microsoft-only
+    }
+
+    public boolean isElybyAccount() {
+        return "elyby".equals(getAccountType());
+    }
+
+    public boolean isOfflineAccount() {
+        return "offline".equals(getAccountType()) || isLocal();
+    }
+
+    /** Offline UUID identical to Java's UUID.nameUUIDFromBytes("OfflinePlayer:<name>") and the desktop launcher. */
+    public static String offlineUuid(String username) {
+        try {
+            return java.util.UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes("UTF-8")).toString();
+        } catch (java.io.UnsupportedEncodingException e) {
+            return java.util.UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+        }
     }
 
     public boolean isDemo(){
