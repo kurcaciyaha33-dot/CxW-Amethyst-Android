@@ -118,7 +118,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "org.angelauramc.amethyst"
+        applicationId "com.cocoxwho.cxwlauncher"
         minSdkVersion 21
         targetSdkVersion 34
         versionCode getCxwVersionCode()
@@ -144,9 +144,9 @@ android {
             signingConfig signingConfigs.customDebug
             resValue "string", "app_name", "CxW Launcher (Debug)"
             resValue "string", "app_short_name", "CxW Launcher (Debug)"
-            resValue 'string', 'application_package', 'org.angelauramc.amethyst.debug'
-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder.debug'
-            resValue 'string', 'shareProviderAuthority', 'org.angelauramc.amethyst.scoped.controlfolder.debug'
+            resValue 'string', 'application_package', 'com.cocoxwho.cxwlauncher.debug'
+            resValue 'string', 'storageProviderAuthorities', 'com.cocoxwho.cxwlauncher.scoped.gamefolder.debug'
+            resValue 'string', 'shareProviderAuthority', 'com.cocoxwho.cxwlauncher.scoped.controlfolder.debug'
         }
         proguard {
             initWith debug
@@ -168,8 +168,8 @@ android {
             // debuggable = true
             resValue "string", "app_name", "CxW Launcher"
             resValue "string", "app_short_name", "CxW Launcher"
-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder'
-            resValue 'string', 'application_package', 'org.angelauramc.amethyst'
+            resValue 'string', 'storageProviderAuthorities', 'com.cocoxwho.cxwlauncher.scoped.gamefolder'
+            resValue 'string', 'application_package', 'com.cocoxwho.cxwlauncher'
         }
         gplay {
             initWith release
