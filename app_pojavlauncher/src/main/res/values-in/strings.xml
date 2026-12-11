@@ -490,7 +490,7 @@
     <string name="cxw_bedrock_not_installed">Belum terpasang di perangkat ini</string>
     <string name="cxw_bedrock_play">Mainkan</string>
     <string name="cxw_bedrock_store">Lihat di Google Play</string>
-    <string name="cxw_page_rust_body">Minecraft: Rust Edition adalah Minecraft 26.3 yang ditulis ulang dalam Rust. Unduh build (Windows x64, Linux x86_64, macOS) dengan dukungan login Ely.by dari GitHub Releases; butuh salinan Minecraft: Java Edition 26.3 milikmu sendiri. Belum ada build native Android.</string>
+    <string name="cxw_page_rust_body">Minecraft: Rust Edition adalah Minecraft 26.3 yang ditulis ulang dalam Rust — tanpa JVM. Di Android, pasang build native Starling untuk perangkatmu di bawah ini (login Microsoft atau main offline). Di PC, unduh build Windows, Linux, atau macOS. Butuh salinan Minecraft: Java Edition 26.3 milikmu sendiri yang legal.</string>
     <string name="cxw_page_rust_btn">Unduh dari GitHub</string>
     <string name="cxw_page_dungeons2_body">Minecraft Dungeons II tidak bisa diluncurkan dari CxW Launcher. Pasang dan mainkan lewat halaman store resminya.</string>
     <string name="cxw_page_dungeons_body">Minecraft Dungeons tidak bisa diluncurkan dari CxW Launcher. Pasang dan mainkan lewat halaman store resminya.</string>
@@ -567,7 +567,9 @@
     <string name="cxw_home_news_title">Berita</string>
     <string name="cxw_rust_loading">Memuat rilis…</string>
     <string name="cxw_rust_error">Rilis gagal dimuat (periksa koneksi internet).</string>
-    <string name="cxw_rust_android_note">Belum ada build native Android — unduh build Windows, Linux, atau macOS di atas lalu pindahkan ke PC-mu. Butuh salinan Minecraft: Java Edition 26.3 milikmu sendiri di PC tersebut.</string>
+    <string name="cxw_rust_starling_heading">Android · Starling (native)</string>
+    <string name="cxw_rust_desktop_heading">PC &amp; Mac · Build desktop</string>
+    <string name="cxw_rust_android_note">Starling adalah port Android gratis dan tidak resmi dari Minecraft: Java Edition 26.3 — tanpa JVM, rendering Vulkan. Ketuk APK perangkatmu di atas, izinkan pemasangan dari browser, lalu buka; saat pertama kali jalan ia mengunduh file game dari server Mojang dan menyiapkannya di HP-mu (butuh ±2 GB ruang kosong). Build desktop butuh salinan Minecraft 26.3 milikmu sendiri di PC/Mac tersebut.</string>
     <string name="cxw_settings_general">Umum</string>
     <string name="cxw_settings_updates">Pembaruan</string>
     <string name="cxw_general_advanced">Lanjutan</string>
