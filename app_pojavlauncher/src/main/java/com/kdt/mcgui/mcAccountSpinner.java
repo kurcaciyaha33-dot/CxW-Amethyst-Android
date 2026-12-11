@@ -343,8 +343,17 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
             }
             setSelection(position);
         }else {
-            // Get the current profile, or the first available profile if the wanted one is unavailable
+            // Get the current profile, or the first available profile if the wanted one is unavailable.
+            // CxW fix: actually load + persist that first account — previously only the
+            // spinner position moved, leaving mSelectecAccount null so Play wrongly
+            // demanded (Microsoft) login even though an account existed.
             selectedAccount = PojavProfile.getCurrentProfileContent(getContext(), null);
+            if (selectedAccount == null && mAccountList.size() > 1) {
+                selectedAccount = PojavProfile.getCurrentProfileContent(getContext(), mAccountList.get(1));
+                if (selectedAccount != null) {
+                    PojavProfile.setCurrentProfile(getContext(), selectedAccount.username);
+                }
+            }
             int spinnerPosition = selectedAccount == null
                     ? mAccountList.size() <= 1 ? 0 : 1
                     : mAccountList.indexOf(selectedAccount.username);
