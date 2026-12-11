@@ -29,6 +29,15 @@
 
     <!-- Fragment padding -->
     <dimen name="fragment_padding_medium">@dimen/_10sdp</dimen>
+
+    <!-- CxW tokens mirroring desktop ui_styles.py (sidebar 250px, radius 4px,
+         sidebar buttons min-height 56px desktop -> 42dp touch target here).
+         Narrow windows (<600dp wide) get a compact sidebar, like desktop
+         compact mode below 1120px window width. -->
+    <dimen name="cxw_sidebar_width">168dp</dimen>
+    <dimen name="cxw_card_radius">4dp</dimen>
+    <dimen name="cxw_nav_button_min_height">42dp</dimen>
+    <dimen name="cxw_play_button_height">48dp</dimen>
     <!-- Misc paddings -->
     <dimen name="profile_editor_image_padding">@dimen/padding_small</dimen>
 </resources>

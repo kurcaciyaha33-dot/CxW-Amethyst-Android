@@ -5,7 +5,7 @@
 
     <color name="minebutton_color">#3C8527</color>
     <color name="background_app">#121212</color>
-    <color name="sidebar_background">#121212</color>
+    <color name="sidebar_background">#232120</color>
     <color name="divider">@color/background_overlay</color>
     <color name="background_overlay">#464646</color>
     <color name="background_status_bar">#242424</color>

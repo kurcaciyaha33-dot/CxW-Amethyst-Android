@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Full desktop sidebar on regular landscape phones/tablets (>=600dp wide). -->
+    <dimen name="cxw_sidebar_width">250dp</dimen>
+</resources>

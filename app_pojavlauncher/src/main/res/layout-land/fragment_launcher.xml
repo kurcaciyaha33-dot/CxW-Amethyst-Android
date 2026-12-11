@@ -95,16 +95,23 @@
                     android:fontFamily="@font/minecraft_ten" />
             </FrameLayout>
 
-            <!-- Edition tabs, same set/order as the desktop Java page. -->
+            <!-- Edition tabs, same set/order as the desktop Java page.
+                 Horizontally scrollable so all six tabs stay reachable on
+                 narrow landscape phones instead of clipping Mods off. -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                app:layout_constraintTop_toBottomOf="@id/cxw_hero">
+
             <LinearLayout
                 android:id="@+id/cxw_edition_tabs"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingStart="12dp"
                 android:paddingTop="8dp"
-                android:paddingEnd="12dp"
-                app:layout_constraintTop_toBottomOf="@id/cxw_hero">
+                android:paddingEnd="12dp">
                 <Button
                     android:id="@+id/tab_play"
                     style="@style/CxwContentTab"
@@ -130,6 +137,7 @@
                     style="@style/CxwContentTab"
                     android:text="Mods" />
             </LinearLayout>
+            </HorizontalScrollView>
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/center_guideline"

@@ -1,19 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sidebar button mirroring desktop QPushButton#sideBtn: bg #292625, hover #35312E,
+     checked bg #39402C with 4dp green-light (#52A535) left accent bar. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="#3C8527" />
+            <solid android:color="#35312E" />
             <corners android:radius="4dp" />
         </shape>
     </item>
     <item android:state_selected="true">
-        <shape android:shape="rectangle">
-            <solid android:color="#232323" />
-            <corners android:radius="4dp" />
-        </shape>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#39402C" />
+                    <corners android:radius="4dp" />
+                </shape>
+            </item>
+            <item android:width="4dp" android:gravity="start">
+                <shape android:shape="rectangle">
+                    <solid android:color="#52A535" />
+                </shape>
+            </item>
+        </layer-list>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#121212" />
+            <solid android:color="#292625" />
             <corners android:radius="4dp" />
         </shape>
     </item>
