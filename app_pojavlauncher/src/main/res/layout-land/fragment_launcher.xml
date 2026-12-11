@@ -99,6 +99,7 @@
                  Horizontally scrollable so all six tabs stay reachable on
                  narrow landscape phones instead of clipping Mods off. -->
             <HorizontalScrollView
+                android:id="@+id/cxw_edition_tabs_scroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:scrollbars="none"
@@ -151,7 +152,7 @@
                 android:layout_width="0dp"
                 android:drawableStart="@drawable/ic_menu_news"
                 android:text="@string/mcl_tab_wiki"
-                app:layout_constraintTop_toBottomOf="@id/cxw_edition_tabs"
+                app:layout_constraintTop_toBottomOf="@id/cxw_edition_tabs_scroll"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/social_divider"/>
             <View
@@ -168,7 +169,7 @@
                 android:layout_width="0dp"
                 android:drawableStart="@drawable/ic_discord"
                 android:text="@string/mcl_button_discord"
-                app:layout_constraintTop_toBottomOf="@id/cxw_edition_tabs"
+                app:layout_constraintTop_toBottomOf="@id/cxw_edition_tabs_scroll"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/social_divider"/>
 
