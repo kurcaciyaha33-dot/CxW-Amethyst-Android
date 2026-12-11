@@ -98,7 +98,7 @@ public class CxwEditionFragment extends Fragment {
             case "rust":
                 defs.add(new TabDef("play", R.string.tab_play_title, () -> infoHero(
                         R.string.cxw_nav_rust, R.string.cxw_page_rust_body, R.string.cxw_page_rust_btn,
-                        "https://github.com/horizon-rust/horizon/releases/latest", R.drawable.cxw_slide_rust)));
+                        "https://github.com/kkerneldev/Elyhorizon/releases/latest", R.drawable.cxw_slide_rust)));
                 break;
             case "bedrock":
                 defs.add(new TabDef("play", R.string.tab_play_title, CxwBedrockFragment::new));

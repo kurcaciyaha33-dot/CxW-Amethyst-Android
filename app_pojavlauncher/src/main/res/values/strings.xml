@@ -588,7 +588,7 @@
     <string name="cxw_bedrock_not_installed">Not installed on this device yet</string>
     <string name="cxw_bedrock_play">Play</string>
     <string name="cxw_bedrock_store">View on Google Play</string>
-    <string name="cxw_page_rust_body">Minecraft: Rust Edition is Horizon — Minecraft 26.3 rewritten in Rust. Download the official game build (Windows x64, Linux x86_64, macOS Apple Silicon) from GitHub Releases; it requires your own copy of Minecraft: Java Edition 26.3. There is no native Android build yet.</string>
+    <string name="cxw_page_rust_body">Minecraft: Rust Edition is Horizon — Minecraft 26.3 rewritten in Rust. Get the Elyhorizon build (Windows x64, Linux x86_64, macOS) with Ely.by sign-in support from GitHub Releases; it requires your own copy of Minecraft: Java Edition 26.3. There is no native Android build yet.</string>
     <string name="cxw_page_rust_btn">Download from GitHub</string>
     <string name="cxw_page_dungeons2_body">Minecraft Dungeons II cannot be launched from CxW Launcher. Install and play it through its official store page.</string>
     <string name="cxw_page_dungeons_body">Minecraft Dungeons cannot be launched from CxW Launcher. Install and play it through its official store page.</string>
