@@ -1,8 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ExpandableListView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/expendable_list_view"
+<!-- Version selector: search + type toggles (Release only by default) above the grouped list. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/_200sdp">
+    android:layout_height="wrap_content"
+    android:background="@color/background_app"
+    android:orientation="vertical"
+    android:padding="12dp">
 
-</ExpandableListView>
+    <EditText
+        android:id="@+id/cxw_version_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/cxw_version_search_hint"
+        android:imeOptions="flagNoExtractUi"
+        android:inputType="text"
+        android:singleLine="true"
+        android:textColor="@color/primary_text"
+        android:textColorHint="@color/secondary_text" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <CheckBox
+            android:id="@+id/cxw_toggle_snapshots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cxw_version_show_snapshots"
+            android:textColor="@color/primary_text" />
+
+        <CheckBox
+            android:id="@+id/cxw_toggle_beta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cxw_version_show_beta"
+            android:textColor="@color/primary_text" />
+
+        <CheckBox
+            android:id="@+id/cxw_toggle_alpha"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cxw_version_show_alpha"
+            android:textColor="@color/primary_text" />
+    </LinearLayout>
+
+    <ExpandableListView
+        android:id="@+id/expendable_list_view"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_200sdp"
+        android:layout_marginTop="8dp" />
+</LinearLayout>

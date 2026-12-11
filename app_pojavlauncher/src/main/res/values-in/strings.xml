@@ -466,6 +466,10 @@
     <string name="cxw_sync_relogin">Akun yang perlu login ulang di perangkat ini: %1$s</string>
     <string name="cxw_sync_import_done_title">Impor Sync selesai</string>
     <string name="cxw_sync_failed">Gagal: %1$s</string>
+    <string name="cxw_version_search_hint">Cari versi… (mis. 1.20)</string>
+    <string name="cxw_version_show_snapshots">Tampilkan Snapshot</string>
+    <string name="cxw_version_show_beta">Tampilkan Beta</string>
+    <string name="cxw_version_show_alpha">Tampilkan Alpha</string>
     <string-array name="cxw_sync_conflicts">
         <item>Ganti nama otomatis</item>
         <item>Timpa yang lama</item>
