@@ -20,6 +20,17 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="@dimen/fragment_padding_medium">
 
+            <TextView
+                android:id="@+id/vprof_editor_title"
+                style="@style/TextAppearance.CxW.Heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <ImageView
                 android:id="@+id/vprof_editor_profile_icon"
                 android:layout_width="@dimen/_50sdp"
@@ -30,7 +41,7 @@
                 android:paddingVertical="@dimen/profile_editor_image_padding"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/vprof_editor_title"
                 tools:src="@tools:sample/avatars" />
 
             <ImageView
@@ -147,13 +158,24 @@
 
 
             <TextView
+                android:id="@+id/vprof_editor_more_options"
+                style="@style/TextAppearance.CxW.Eyebrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="@string/cxw_editor_more_options"
+                app:layout_constraintStart_toStartOf="@+id/vprof_editor_jre_args"
+                app:layout_constraintTop_toBottomOf="@+id/textView6" />
+
+            <TextView
                 android:id="@+id/textView6"
                 style="@style/TextAppearance.CxW.Eyebrow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/pvc_jvmArgs"
                 app:layout_constraintBottom_toTopOf="@+id/vprof_editor_jre_args"
-                app:layout_constraintStart_toStartOf="@+id/vprof_editor_jre_args" />
+                app:layout_constraintStart_toStartOf="@+id/vprof_editor_jre_args"
+                app:layout_constraintTop_toBottomOf="@+id/vprof_editor_more_options" />
 
             <EditText
                 android:id="@+id/vprof_editor_jre_args"
@@ -213,6 +235,41 @@
                 app:layout_constraintTop_toTopOf="@id/vprof_editor_path" />
 
             <TextView
+                android:id="@+id/vprof_editor_resolution_label"
+                style="@style/TextAppearance.CxW.Eyebrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/cxw_editor_resolution"
+                app:layout_constraintBottom_toTopOf="@+id/vprof_editor_width"
+                app:layout_constraintStart_toStartOf="@+id/vprof_editor_width" />
+
+            <EditText
+                android:id="@+id/vprof_editor_width"
+                style="@style/Widget.CxW.EditText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:layout_marginEnd="8dp"
+                android:hint="854"
+                android:inputType="number"
+                app:layout_constraintEnd_toStartOf="@+id/vprof_editor_height"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/vprof_editor_path_button" />
+
+            <EditText
+                android:id="@+id/vprof_editor_height"
+                style="@style/Widget.CxW.EditText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:hint="480"
+                android:inputType="number"
+                app:layout_constraintBottom_toBottomOf="@+id/vprof_editor_width"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/vprof_editor_width"
+                app:layout_constraintTop_toTopOf="@+id/vprof_editor_width" />
+
+            <TextView
                 android:id="@+id/textView2"
                 style="@style/TextAppearance.CxW.Eyebrow"
                 android:layout_width="wrap_content"
@@ -231,7 +288,7 @@
                 android:paddingVertical="0px"
 
 
-                app:layout_constraintTop_toBottomOf="@+id/vprof_editor_path"
+                app:layout_constraintTop_toBottomOf="@+id/vprof_editor_width"
 
                 tools:paddingVertical="@dimen/_12sdp" />
 

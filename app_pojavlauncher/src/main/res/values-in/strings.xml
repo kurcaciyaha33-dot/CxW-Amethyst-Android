@@ -565,6 +565,10 @@
     <string name="cxw_general_mcdir">Folder game</string>
     <string name="cxw_general_autojava">Pemilihan Java runtime otomatis</string>
     <string name="cxw_home_news_title">Berita</string>
+    <string name="cxw_settings_general">Umum</string>
+    <string name="cxw_settings_updates">Pembaruan</string>
+    <string name="cxw_general_advanced">Lanjutan</string>
+    <string name="cxw_accounts_delete_body">Hapus akun "%1$s"? Ini hanya menghapusnya dari launcher.</string>
     <string name="tab_play_title">Play</string>
     <string name="cxw_skins_title">Skins</string>
     <string name="cxw_mods_title">Mods</string>

@@ -233,15 +233,34 @@ public class CxwInstallationsFragment extends Fragment {
         texts.addView(descView);
         row.addView(texts);
 
-        row.addView(makeButton(getString(R.string.main_play), R.style.Widget_CxW_Button_Primary,
-                v -> playProfile(key)));
-        row.addView(makeButton(getString(R.string.cxw_inst_edit), R.style.Widget_CxW_Button_Ghost,
+        // Desktop row actions: Play (fixed 92dp pill), then 48dp icon buttons.
+        Button play = makeButton(getString(R.string.main_play), R.style.Widget_CxW_Button_Primary,
+                v -> playProfile(key));
+        LinearLayout.LayoutParams playParams = new LinearLayout.LayoutParams(dp(92), dp(44));
+        playParams.leftMargin = dp(8);
+        play.setLayoutParams(playParams);
+        row.addView(play);
+        row.addView(makeIconButton(R.drawable.ic_edit_profile, R.string.cxw_inst_edit,
                 v -> editProfile(key)));
-        row.addView(makeButton(getString(R.string.cxw_inst_folder), R.style.Widget_CxW_Button_Ghost,
+        row.addView(makeIconButton(R.drawable.ic_folder, R.string.cxw_inst_folder,
                 v -> openFolder(profile)));
-        row.addView(makeButton(getString(R.string.global_delete), R.style.Widget_CxW_Button_Danger,
+        row.addView(makeIconButton(R.drawable.ic_menu_delete_forever, R.string.global_delete,
                 v -> confirmDelete(key, profile)));
         return row;
+    }
+
+    private View makeIconButton(int drawableRes, int descRes, View.OnClickListener listener) {
+        android.widget.ImageButton button = new android.widget.ImageButton(requireContext());
+        button.setImageResource(drawableRes);
+        button.setColorFilter(0xFFE6E6E6);
+        button.setBackgroundResource(R.drawable.cxw_btn_secondary);
+        button.setPadding(dp(12), dp(12), dp(12), dp(12));
+        button.setContentDescription(getString(descRes));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(48), dp(48));
+        params.leftMargin = dp(8);
+        button.setLayoutParams(params);
+        button.setOnClickListener(listener);
+        return button;
     }
 
     private Button makeButton(String text, int styleRes, View.OnClickListener listener) {

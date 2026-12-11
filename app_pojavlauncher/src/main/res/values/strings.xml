@@ -663,6 +663,10 @@
     <string name="cxw_general_mcdir">Game folder</string>
     <string name="cxw_general_autojava">Automatic Java runtime selection</string>
     <string name="cxw_home_news_title">News</string>
+    <string name="cxw_settings_general">General</string>
+    <string name="cxw_settings_updates">Updates</string>
+    <string name="cxw_general_advanced">Advanced</string>
+    <string name="cxw_accounts_delete_body">Delete account “%1$s”? This only removes it from the launcher.</string>
     <string name="tab_play_title">Play</string>
     <string name="cxw_skins_title">Skins</string>
     <string name="cxw_mods_title">Mods</string>

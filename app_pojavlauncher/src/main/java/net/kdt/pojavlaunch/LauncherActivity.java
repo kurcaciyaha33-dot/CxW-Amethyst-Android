@@ -44,6 +44,7 @@ import net.kdt.pojavlaunch.fragments.CxwEditionFragment;
 import net.kdt.pojavlaunch.fragments.CxwInstallationsFragment;
 import net.kdt.pojavlaunch.fragments.CxwJavaSetupFragment;
 import net.kdt.pojavlaunch.fragments.CxwNewsFragment;
+import net.kdt.pojavlaunch.fragments.CxwSettingsFragment;
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
 import net.kdt.pojavlaunch.fragments.CxwModsFragment;
 import net.kdt.pojavlaunch.fragments.SelectAuthFragment;
@@ -159,7 +160,7 @@ public class LauncherActivity extends BaseActivity {
                 setSelectedNavigation(R.id.nav_play);
             } else if (f instanceof CxwNewsFragment) {
                 setSelectedNavigation(R.id.nav_news);
-            } else if (f instanceof LauncherPreferenceFragment) {
+            } else if (f instanceof CxwSettingsFragment || f instanceof LauncherPreferenceFragment) {
                 setSelectedNavigation(R.id.nav_settings);
             }
         }
@@ -185,7 +186,7 @@ public class LauncherActivity extends BaseActivity {
     private final View.OnClickListener mSettingButtonListener = v -> {
         Fragment fragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
         if(fragment instanceof CxwEditionFragment){
-            Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+            Tools.swapFragment(this, CxwSettingsFragment.class, CxwSettingsFragment.TAG, null);
         } else{
             // The setting button doubles as a home button now
             Tools.backToMainMenu(this);
@@ -547,8 +548,8 @@ public class LauncherActivity extends BaseActivity {
         if (settings != null) settings.setOnClickListener(v -> {
             setSelectedNavigation(R.id.nav_settings);
             Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
-            if (!(current instanceof LauncherPreferenceFragment)) {
-                Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+            if (!(current instanceof CxwSettingsFragment)) {
+                Tools.swapFragment(this, CxwSettingsFragment.class, CxwSettingsFragment.TAG, null);
             }
         });
         TextView versionView = findViewById(R.id.cxw_version);

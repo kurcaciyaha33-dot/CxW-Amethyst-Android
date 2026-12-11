@@ -38,6 +38,7 @@ import net.kdt.pojavlaunch.profiles.VersionSelectorDialog;
 import net.kdt.pojavlaunch.utils.CropperUtils;
 import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
 import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
+import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftResolution;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -56,7 +57,8 @@ public class ProfileEditorFragment extends Fragment implements CropperUtils.Crop
     private Button mSaveButton, mDeleteButton, mControlSelectButton, mGameDirButton, mVersionSelectButton;
     private Spinner mDefaultRuntime, mDefaultRenderer;
     private CheckBox mUseANGLE;
-    private EditText mDefaultName, mDefaultJvmArgument;
+    private EditText mDefaultName, mDefaultJvmArgument, mDefaultWidth, mDefaultHeight;
+    private TextView mEditorTitle;
     private TextView mDefaultPath, mDefaultVersion, mDefaultControl;
     private ImageView mProfileIcon;
     private final ActivityResultLauncher<?> mCropperLauncher = CropperUtils.registerCropper(this, this);
@@ -202,6 +204,13 @@ public class ProfileEditorFragment extends Fragment implements CropperUtils.Crop
         mDefaultPath.setText(mTempProfile.gameDir == null ? "" : mTempProfile.gameDir);
         mDefaultControl.setText(mTempProfile.controlFile == null ? "" : mTempProfile.controlFile);
         mUseANGLE.setChecked(mTempProfile.useANGLE);
+        if (mEditorTitle != null) {
+            mEditorTitle.setText(getArguments() == null ? R.string.cxw_editor_edit_title : R.string.cxw_editor_new_title);
+        }
+        if (mDefaultWidth != null && mTempProfile.resolution != null && mTempProfile.resolution.length > 0) {
+            mDefaultWidth.setText(String.valueOf(mTempProfile.resolution[0].width));
+            mDefaultHeight.setText(String.valueOf(mTempProfile.resolution[0].height));
+        }
     }
 
     private MinecraftProfile getProfile(@NonNull String profile){
@@ -238,6 +247,9 @@ public class ProfileEditorFragment extends Fragment implements CropperUtils.Crop
         mDefaultPath = view.findViewById(R.id.vprof_editor_path);
         mDefaultName = view.findViewById(R.id.vprof_editor_profile_name);
         mDefaultJvmArgument = view.findViewById(R.id.vprof_editor_jre_args);
+        mDefaultWidth = view.findViewById(R.id.vprof_editor_width);
+        mDefaultHeight = view.findViewById(R.id.vprof_editor_height);
+        mEditorTitle = view.findViewById(R.id.vprof_editor_title);
 
         mSaveButton = view.findViewById(R.id.vprof_editor_save_button);
         mDeleteButton = view.findViewById(R.id.vprof_editor_delete_button);
@@ -260,6 +272,23 @@ public class ProfileEditorFragment extends Fragment implements CropperUtils.Crop
         if(mTempProfile.controlFile.isEmpty()) mTempProfile.controlFile = null;
         if(mTempProfile.javaArgs.isEmpty()) mTempProfile.javaArgs = null;
         if(mTempProfile.gameDir.isEmpty()) mTempProfile.gameDir = null;
+
+        // Resolution (desktop RESOLUTION row): empty/invalid clears the override.
+        mTempProfile.resolution = null;
+        if (mDefaultWidth != null && mDefaultHeight != null) {
+            try {
+                int w = Integer.parseInt(mDefaultWidth.getText().toString().trim());
+                int h = Integer.parseInt(mDefaultHeight.getText().toString().trim());
+                if (w > 0 && h > 0) {
+                    MinecraftResolution resolution = new MinecraftResolution();
+                    resolution.width = w;
+                    resolution.height = h;
+                    mTempProfile.resolution = new MinecraftResolution[]{resolution};
+                }
+            } catch (NumberFormatException ignored) {
+                mTempProfile.resolution = null;
+            }
+        }
 
         Runtime selectedRuntime = (Runtime) mDefaultRuntime.getSelectedItem();
         mTempProfile.javaDir = (selectedRuntime.name.equals("<Default>") || selectedRuntime.versionString == null)
