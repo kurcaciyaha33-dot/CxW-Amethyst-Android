@@ -103,11 +103,17 @@ android {
             keyAlias "androiddebugkey"
             keyPassword "android"
         }
-        customRelease {
-            storeFile file("aamc_upload.jks")
-            storePassword System.getenv("GPLAY_KEYSTORE_PASSWORD")
-            keyAlias "android_github_release"
-            keyPassword System.getenv("GPLAY_KEYSTORE_PASSWORD")
+        // CxW release signing: every value comes from the environment
+        // (CI decodes CXW_KEYSTORE_BASE64 to CXW_KEYSTORE_PATH). The keystore
+        // itself is never committed; see tools/create_keystore.sh in the
+        // CxW Launcher repository root.
+        cxwRelease {
+            if (System.getenv("CXW_KEYSTORE_PATH")) {
+                storeFile file(System.getenv("CXW_KEYSTORE_PATH"))
+                storePassword System.getenv("CXW_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("CXW_KEY_ALIAS") ?: "cxwlauncher"
+                keyPassword System.getenv("CXW_KEY_PASSWORD")
+            }
         }
         googlePlayBuild {
             storeFile file("upload.jks")
@@ -162,7 +168,15 @@ android {
             // Don't set to true or java.awt will be a.a or something similar.
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.customRelease
+            if (System.getenv("CXW_KEYSTORE_PATH")) {
+                signingConfig signingConfigs.cxwRelease
+            } else {
+                // No release secret configured: keep the build working
+                // (debug-signed) instead of failing, and say so in the log.
+                logger.warn("CXW release signing: CXW_KEYSTORE_PATH is not set, falling back to debug signing. " +
+                        "Set the CXW_KEYSTORE_* / CXW_KEY_* secrets to sign release APKs.")
+                signingConfig signingConfigs.customDebug
+            }
             // defaultConfig already set
             // multiDexEnabled = true
             // debuggable = true
