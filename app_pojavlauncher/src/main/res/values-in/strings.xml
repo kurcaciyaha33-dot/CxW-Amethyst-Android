@@ -423,4 +423,18 @@
     <string name="preference_touchcontroller_vibrate_length_title">Durasi getaran kontrol sentuh</string>
     <string name="preference_touchcontroller_vibrate_length_description">Atur durasi getaran saat menggunakan kontrol sentuh.</string>
     <string name="error_vanilla_json_corrupt">File JSON bawaan tampaknya rusak. Silakan kirim laporan bug di GitHub atau Discord.</string>
+
+    <!-- Halaman About CxW (cermin desktop Settings > About) -->
+    <string name="cxw_about_version">Versi %1$s</string>
+    <string name="cxw_about_build">Build %1$s  ·  %2$s  ·  %3$s</string>
+    <string name="cxw_about_developer">DEVELOPER</string>
+    <string name="cxw_about_contact">KONTAK</string>
+    <string name="cxw_about_licenses">LISENSI</string>
+    <string name="cxw_about_tiktok">TikTok  ·  @cocoxwho</string>
+    <string name="cxw_about_youtube">YouTube  ·  @cocoxwho</string>
+    <string name="cxw_about_whatsapp">WhatsApp  ·  +62 887-7028-554</string>
+    <string name="cxw_about_license_summary">GPL-3.0-only • Komponen Android LGPL-3.0</string>
+    <string name="cxw_about_license_attribution">Komponen Android berbasis PojavLauncher/Amethyst (LGPL-3.0); pemberitahuan copyright asli mereka tetap dipertahankan di COPYING.LESSER dan THIRD_PARTY_LICENSES.md.</string>
+    <string name="cxw_about_license_missing">tidak ditemukan dalam paket ini.</string>
+    <string name="cxw_about_disclaimer">CxW Launcher adalah proyek komunitas independen dan bukan produk resmi Minecraft/Mojang/Microsoft.</string>
 </resources>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- About page mirroring the desktop Settings > About tab (ui_styles.py tokens). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_app">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/cxw_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="18dp">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:contentDescription="@string/app_name"
+                android:src="@mipmap/ic_launcher" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/primary_text"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/cxw_about_version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/cxw_about_build"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Developer -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/cxw_about_developer"
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/cxw_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CoCo X Who?"
+                android:textColor="@color/primary_text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/cxw_about_tiktok"
+                style="@style/CxwSocialButton"
+                android:layout_marginTop="12dp"
+                android:drawableStart="@drawable/ic_cxw_tiktok"
+                android:text="@string/cxw_about_tiktok" />
+
+            <Button
+                android:id="@+id/cxw_about_youtube"
+                style="@style/CxwSocialButton"
+                android:layout_marginTop="8dp"
+                android:drawableStart="@drawable/ic_cxw_youtube"
+                android:text="@string/cxw_about_youtube" />
+        </LinearLayout>
+
+        <!-- Contact -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/cxw_about_contact"
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/cxw_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <Button
+                android:id="@+id/cxw_about_email"
+                style="@style/CxwSocialButton"
+                android:drawableStart="@drawable/ic_cxw_gmail"
+                android:text="Email  \u00b7  cocoxwho@gmail.com" />
+
+            <Button
+                android:id="@+id/cxw_about_whatsapp"
+                style="@style/CxwSocialButton"
+                android:layout_marginTop="8dp"
+                android:drawableStart="@drawable/ic_cxw_whatsapp"
+                android:text="@string/cxw_about_whatsapp" />
+        </LinearLayout>
+
+        <!-- Licenses -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/cxw_about_licenses"
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/cxw_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/cxw_about_license_summary"
+                android:textColor="@color/minebutton_color"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/cxw_about_license_attribution"
+                android:textColor="@color/secondary_text"
+                android:textSize="12sp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/cxw_license_tab_0"
+                        style="@style/CxwContentTab"
+                        android:text="LICENSE" />
+
+                    <Button
+                        android:id="@+id/cxw_license_tab_1"
+                        style="@style/CxwContentTab"
+                        android:text="COPYING.LESSER" />
+
+                    <Button
+                        android:id="@+id/cxw_license_tab_2"
+                        style="@style/CxwContentTab"
+                        android:text="NOTICE.md" />
+
+                    <Button
+                        android:id="@+id/cxw_license_tab_3"
+                        style="@style/CxwContentTab"
+                        android:text="THIRD_PARTY_LICENSES.md" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="10dp"
+                android:background="#1B1B1B"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/cxw_about_license_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/primary_text"
+                    android:textSize="11sp" />
+            </ScrollView>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/cxw_about_disclaimer"
+            android:textColor="@color/secondary_text"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

@@ -13,4 +13,18 @@
 
     <color name="primary_text">#FFFFFF</color>
     <color name="secondary_text">#A0A0A0</color>
+
+    <!-- CxW design tokens mirroring desktop ui_styles.py (BG/SIDEBAR/CARD/GREEN...). -->
+    <color name="cxw_bg">#121212</color>
+    <color name="cxw_sidebar">#232120</color>
+    <color name="cxw_card">#232323</color>
+    <color name="cxw_card_hover">#2B2B2B</color>
+    <color name="cxw_text">#FFFFFF</color>
+    <color name="cxw_subtle">#A0A0A0</color>
+    <color name="cxw_green">#3C8527</color>
+    <color name="cxw_green_light">#52A535</color>
+    <color name="cxw_green_dark">#1D4D13</color>
+    <color name="cxw_gold">#D7A928</color>
+    <color name="cxw_red">#EF323D</color>
+    <color name="cxw_input_bg">#1B1B1B</color>
 </resources>

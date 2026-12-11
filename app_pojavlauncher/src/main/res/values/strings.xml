@@ -522,4 +522,18 @@
     <string name="angelica_found_sfpew_notice">Angelica mod found, Simple FPE Wrapper not needed</string>
     <string name="use_angle_checkbox">Use ANGLE (might help FPS)</string>
 
+    <!-- CxW About page (mirrors desktop Settings > About) -->
+    <string name="cxw_about_version">Version %1$s</string>
+    <string name="cxw_about_build">Build %1$s  ·  %2$s  ·  %3$s</string>
+    <string name="cxw_about_developer">DEVELOPER</string>
+    <string name="cxw_about_contact">CONTACT</string>
+    <string name="cxw_about_licenses">LICENSES</string>
+    <string name="cxw_about_tiktok">TikTok  ·  @cocoxwho</string>
+    <string name="cxw_about_youtube">YouTube  ·  @cocoxwho</string>
+    <string name="cxw_about_whatsapp">WhatsApp  ·  +62 887-7028-554</string>
+    <string name="cxw_about_license_summary">GPL-3.0-only • Android component LGPL-3.0</string>
+    <string name="cxw_about_license_attribution">The Android component is based on PojavLauncher/Amethyst (LGPL-3.0); their original copyright notices are preserved in COPYING.LESSER and THIRD_PARTY_LICENSES.md.</string>
+    <string name="cxw_about_license_missing">is missing from this package.</string>
+    <string name="cxw_about_disclaimer">CxW Launcher is an independent community project and is not an official Minecraft/Mojang/Microsoft product.</string>
+
 </resources>

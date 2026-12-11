@@ -126,6 +126,7 @@ android {
         multiDexEnabled true //important
         resValue 'string', 'curseforge_api_key', getCFApiKey()
         resValue 'string', 'cxw_version', 'v' + cxwReleaseVersion()
+        buildConfigField "long", "BUILD_TIME", System.currentTimeMillis() + "L"
         externalNativeBuild {
             ndkBuild {
                 // Fix for Windows command line length limit

@@ -15,6 +15,7 @@ import androidx.preference.PreferenceFragmentCompat;
 import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.fragments.CxwAboutFragment;
 import net.kdt.pojavlaunch.fragments.CxwUpdateFragment;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
@@ -50,6 +51,18 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
         update.setOnPreferenceClickListener(preference -> {
             if (getActivity() instanceof LauncherActivity) {
                 Tools.swapFragment((LauncherActivity) getActivity(), CxwUpdateFragment.class, "CXW_UPDATE", null);
+            }
+            return true;
+        });
+        Preference about = new Preference(requireContext());
+        about.setKey("cxw_about");
+        about.setTitle(R.string.app_name);
+        about.setSummary(R.string.cxw_about_license_summary);
+        about.setIcon(R.drawable.ic_menu_info_details);
+        category.addPreference(about);
+        about.setOnPreferenceClickListener(preference -> {
+            if (getActivity() instanceof LauncherActivity) {
+                Tools.swapFragment((LauncherActivity) getActivity(), CxwAboutFragment.class, CxwAboutFragment.TAG, null);
             }
             return true;
         });
