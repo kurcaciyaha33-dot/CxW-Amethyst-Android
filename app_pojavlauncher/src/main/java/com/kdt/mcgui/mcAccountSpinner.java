@@ -328,7 +328,7 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
             if (selectedAccount == null){
                 Context ctx = Objects.requireNonNull(getContext());
 
-                new AlertDialog.Builder(ctx)
+                new AlertDialog.Builder(ctx, R.style.CxwAlertDialog)
                         .setCancelable(false)
                         .setTitle(R.string.account_corrupted)
                         .setMessage(R.string.login_again)
@@ -430,7 +430,7 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         }
 
         private void showDeleteDialog(Context context, int position) {
-            new AlertDialog.Builder(context)
+            new AlertDialog.Builder(context, R.style.CxwAlertDialog)
                     .setMessage(R.string.warning_remove_account)
                     .setPositiveButton(android.R.string.cancel, null)
                     .setNeutralButton(R.string.global_delete, (dialog, which) -> {

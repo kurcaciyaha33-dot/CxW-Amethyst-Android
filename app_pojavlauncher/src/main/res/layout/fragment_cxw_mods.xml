@@ -20,7 +20,7 @@
         android:paddingTop="4dp"
         android:paddingBottom="8dp"
         android:textColor="@color/secondary_text"
-        android:textSize="12sp" />
+        android:textSize="14sp" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
@@ -50,7 +50,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@drawable/background_line"
+            android:background="@drawable/cxw_input"
             android:hint="Cari konten di Modrinth"
             android:imeOptions="actionSearch"
             android:inputType="text"
@@ -63,7 +63,7 @@
             android:layout_width="170dp"
             android:layout_height="match_parent"
             android:layout_marginStart="8dp"
-            android:background="@drawable/background_line" />
+            android:background="@drawable/cxw_input" />
         <Button
             android:id="@+id/cxw_mods_search"
             android:layout_width="88dp"
@@ -89,7 +89,7 @@
         android:layout_height="wrap_content"
         android:paddingVertical="4dp"
         android:textColor="@color/secondary_text"
-        android:textSize="12sp" />
+        android:textSize="14sp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/cxw_mods_results"

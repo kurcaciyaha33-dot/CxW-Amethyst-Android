@@ -91,7 +91,7 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
         mLinearLayout = findViewById(R.id.progress_linear_layout);
         mTaskNumberDisplayer = findViewById(R.id.progress_textview);
         mFlipArrow = findViewById(R.id.progress_flip_arrow);
-        setBackgroundColor(getResources().getColor(R.color.background_bottom_bar));
+        setBackgroundColor(getResources().getColor(R.color.cxw_bg));
         setOnClickListener(this);
 
         // Total progress row (average of determinate per-task progress) pinned
@@ -106,7 +106,7 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
         mCancelButton = new Button(getContext());
         mCancelButton.setText(R.string.cxw_progress_cancel);
         mCancelButton.setTextColor(getResources().getColor(R.color.primary_text));
-        mCancelButton.setBackgroundColor(getResources().getColor(R.color.cxw_red));
+        mCancelButton.setBackgroundResource(R.drawable.cxw_btn_danger);
         LinearLayout.LayoutParams cancelParams = new LinearLayout.LayoutParams(
                 LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         cancelParams.bottomMargin = getResources().getDimensionPixelOffset(R.dimen._6sdp);

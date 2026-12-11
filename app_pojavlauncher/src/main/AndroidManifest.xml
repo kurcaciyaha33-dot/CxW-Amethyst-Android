@@ -91,16 +91,16 @@
             android:name=".FatalErrorActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|keyboard|navigation"
             android:screenOrientation="landscape"
-            android:theme="@style/Theme.AppCompat.DayNight.Dialog" />
+            android:theme="@style/CxwAlertDialog" />
         <activity android:name=".ShowErrorActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|keyboard|navigation"
             android:screenOrientation="landscape"
-            android:theme="@style/Theme.AppCompat.DayNight.Dialog" />
+            android:theme="@style/CxwAlertDialog" />
         <activity
             android:name=".ExitActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|keyboard|navigation"
             android:screenOrientation="landscape"
-            android:theme="@style/Theme.AppCompat.DayNight.Dialog" />
+            android:theme="@style/CxwAlertDialog" />
         <activity
             android:process=":gui_installer"
             android:name=".JavaGUILauncherActivity"

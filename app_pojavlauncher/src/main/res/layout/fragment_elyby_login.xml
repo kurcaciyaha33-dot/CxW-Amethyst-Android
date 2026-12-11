@@ -1,72 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_app"
-    android:paddingHorizontal="@dimen/fragment_padding_medium">
+    android:background="@color/cxw_bg"
+    android:padding="24dp">
 
-    <View
-        android:id="@+id/login_menu"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_260sdp"
-        android:background="@drawable/background_card"
-        android:translationZ="-1dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/cxw_elyby_username_hint"
-        app:layout_constraintBottom_toTopOf="@+id/elyby_edit_username"
-        app:layout_constraintStart_toStartOf="@+id/elyby_edit_username" />
+        android:orientation="vertical">
 
-    <com.kdt.mcgui.MineEditText
-        android:id="@+id/elyby_edit_username"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_37sdp"
-        android:layout_marginHorizontal="@dimen/_25sdp"
-        android:layout_marginTop="@dimen/_30sdp"
-        android:imeOptions="flagNoExtractUi"
-        android:inputType="textEmailAddress"
-        android:textSize="@dimen/_16ssp"
-        app:layout_constraintEnd_toEndOf="@+id/login_menu"
-        app:layout_constraintStart_toStartOf="@+id/login_menu"
-        app:layout_constraintTop_toTopOf="@id/login_menu"
-        app:layout_constraintVertical_bias="0.12" />
+        <TextView
+            style="@style/TextAppearance.CxW.Heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cxw_auth_elyby_title" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="@string/cxw_elyby_password_hint"
-        app:layout_constraintStart_toStartOf="@+id/elyby_edit_password"
-        app:layout_constraintTop_toBottomOf="@+id/elyby_edit_username" />
+        <TextView
+            style="@style/TextAppearance.CxW.Eyebrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/cxw_elyby_username_hint" />
 
-    <com.kdt.mcgui.MineEditText
-        android:id="@+id/elyby_edit_password"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_37sdp"
-        android:layout_marginHorizontal="@dimen/_25sdp"
-        android:layout_marginTop="@dimen/_46sdp"
-        android:imeOptions="flagNoExtractUi"
-        android:inputType="textPassword"
-        android:textSize="@dimen/_16ssp"
-        app:layout_constraintEnd_toEndOf="@+id/login_menu"
-        app:layout_constraintStart_toStartOf="@+id/login_menu"
-        app:layout_constraintTop_toTopOf="@+id/elyby_edit_username" />
+        <EditText
+            android:id="@+id/elyby_edit_username"
+            style="@style/Widget.CxW.EditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:imeOptions="flagNoExtractUi"
+            android:inputType="textEmailAddress"
+            android:singleLine="true" />
 
-    <com.kdt.mcgui.MineButton
-        android:id="@+id/elyby_login_button"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_42sdp"
-        android:layout_marginHorizontal="@dimen/_25sdp"
-        android:layout_marginTop="@dimen/padding_heavy"
-        android:text="@string/cxw_elyby_login_label"
-        android:textColor="@android:color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/elyby_edit_password" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            style="@style/TextAppearance.CxW.Eyebrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/cxw_elyby_password_hint" />
+
+        <EditText
+            android:id="@+id/elyby_edit_password"
+            style="@style/Widget.CxW.EditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:imeOptions="flagNoExtractUi"
+            android:inputType="textPassword"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/elyby_login_button"
+            style="@style/Widget.CxW.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/cxw_elyby_login_label" />
+    </LinearLayout>
+</ScrollView>

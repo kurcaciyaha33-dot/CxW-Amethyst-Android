@@ -4,13 +4,13 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:background="@color/background_app"
+    android:background="@color/cxw_bg"
     android:paddingHorizontal="@dimen/fragment_padding_medium">
 
 
     <TextView
         android:id="@+id/title_textview"
-        style="@style/TextAppearance.AppCompat.Title"
+        style="@style/TextAppearance.CxW.Heading"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAlignment="center"
@@ -35,7 +35,7 @@
         android:textColor="@color/primary_text" />
 
     <ExpandableListView
-        android:scrollbarThumbVertical="@color/minebutton_color"
+        android:scrollbarThumbVertical="@color/cxw_green_light"
         android:id="@+id/mod_dl_expandable_version_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -59,11 +59,12 @@
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:text="@string/modloader_dl_failed_to_load_list"
-            android:textColor="#FFFF0000"
+            android:textColor="@color/cxw_red"
             android:textStyle="bold" />
 
         <Button
             android:id="@+id/forge_installer_retry_button"
+                style="@style/Widget.CxW.Button.Ghost"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/global_retry" />
@@ -74,5 +75,6 @@
         style="@style/Widget.AppCompat.ProgressBar.Horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:indeterminate="true" />
+        android:indeterminate="true"
+        android:progressTint="@color/cxw_green_light" />
 </LinearLayout>

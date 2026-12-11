@@ -639,6 +639,13 @@
     <string name="cxw_home_platforms">Android (Java Edition)\nJava Edition installs with its version-specific libraries and Java runtime — plus Modrinth mods, modpacks, resource packs, data packs, and shaders.</string>
     <string name="cxw_home_included_title">CxW Launcher</string>
     <string name="cxw_home_included_body">What\'s included:\n• Minecraft: Java Edition installs\n• Microsoft, Ely.by &amp; offline accounts\n• Sync between phone and PC</string>
+    <string name="cxw_auth_ms_title">Microsoft</string>
+    <string name="cxw_auth_ms_desc">Sign in with a Microsoft account that owns Minecraft (Java Edition)</string>
+    <string name="cxw_auth_elyby_title">Ely.by</string>
+    <string name="cxw_auth_elyby_desc">Sign in with an Ely.by account (authlib-injector)</string>
+    <string name="cxw_auth_offline_title">Offline account</string>
+    <string name="cxw_auth_offline_desc">Local username only — no password, works offline</string>
+    <string name="cxw_profile_custom_path">Custom path</string>
     <string-array name="cxw_sync_conflicts">
         <item>Auto-rename</item>
         <item>Overwrite existing</item>

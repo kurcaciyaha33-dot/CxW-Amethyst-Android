@@ -541,6 +541,13 @@
     <string name="cxw_home_platforms">Android (Java Edition)\nInstalasi Java Edition memakai library dan Java runtime sesuai versinya — plus mods, modpacks, resource packs, data packs, dan shaders dari Modrinth.</string>
     <string name="cxw_home_included_title">CxW Launcher</string>
     <string name="cxw_home_included_body">Yang termasuk:\n• Instalasi Minecraft: Java Edition\n• Akun Microsoft, Ely.by &amp; offline\n• Sync antara HP dan PC</string>
+    <string name="cxw_auth_ms_title">Microsoft</string>
+    <string name="cxw_auth_ms_desc">Masuk dengan akun Microsoft pemilik Minecraft (Java Edition)</string>
+    <string name="cxw_auth_elyby_title">Ely.by</string>
+    <string name="cxw_auth_elyby_desc">Masuk dengan akun Ely.by (authlib-injector)</string>
+    <string name="cxw_auth_offline_title">Akun offline</string>
+    <string name="cxw_auth_offline_desc">Username lokal saja — tanpa password, bisa offline</string>
+    <string name="cxw_profile_custom_path">Path kustom</string>
     <string-array name="cxw_sync_conflicts">
         <item>Ganti nama otomatis</item>
         <item>Timpa yang lama</item>

@@ -1139,7 +1139,7 @@ public final class Tools {
 
         Runnable runnable = () -> {
             final String errMsg = showMore ? printToString(e) : rolledMessage != null ? rolledMessage : e.getMessage();
-            AlertDialog.Builder builder = new AlertDialog.Builder(ctx)
+            AlertDialog.Builder builder = new AlertDialog.Builder(ctx, R.style.CxwAlertDialog)
                     .setTitle(titleId)
                     .setMessage(errMsg)
                     .setPositiveButton(android.R.string.ok, (p1, p2) -> {
@@ -1214,7 +1214,7 @@ public final class Tools {
     }
 
     public static void dialog(final Context context, final CharSequence title, final CharSequence message) {
-        new AlertDialog.Builder(context)
+        new AlertDialog.Builder(context, R.style.CxwAlertDialog)
                 .setTitle(title)
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)
@@ -1622,7 +1622,7 @@ public final class Tools {
         editText.setSingleLine();
         editText.setHint("-jar/-cp /path/to/file.jar ...");
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(activity)
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity, R.style.CxwAlertDialog)
                 .setTitle(R.string.alerttitle_installmod)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setView(editText)
@@ -1866,7 +1866,7 @@ public final class Tools {
     }
 
     public static void dialogForceClose(Context ctx) {
-        new android.app.AlertDialog.Builder(ctx)
+        new android.app.AlertDialog.Builder(ctx, R.style.CxwAlertDialog)
                 .setMessage(R.string.mcn_exit_confirm)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (p1, p2) -> {

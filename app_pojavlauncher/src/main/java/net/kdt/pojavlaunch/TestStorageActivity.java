@@ -22,6 +22,8 @@ public class TestStorageActivity extends Activity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // CxW splash (desktop SplashScreen equivalent) while storage/components prepare.
+        setContentView(R.layout.activity_splash_cxw);
         if(Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT < 29 && !isStorageAllowed(this)) requestStoragePermission();
         else exit();
     }
@@ -63,6 +65,8 @@ public class TestStorageActivity extends Activity {
         }
         //Initialize constants (implicitly) and preferences after we confirm that we have storage.
         LauncherPreferences.loadPreferences(this);
+        android.widget.TextView splashStatus = findViewById(R.id.cxw_splash_status);
+        if (splashStatus != null) splashStatus.setText(R.string.cxw_splash_preparing);
         AsyncAssetManager.unpackComponents(this);
         AsyncAssetManager.unpackSingleFiles(this);
 

@@ -30,11 +30,12 @@ public class MicrosoftLoginFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        mWebview = (WebView) inflater.inflate(R.layout.fragment_microsoft_login, container, false);
+        View root = inflater.inflate(R.layout.fragment_microsoft_login, container, false);
+        mWebview = root instanceof WebView ? (WebView) root : root.findViewById(R.id.microsoft_webview);
         setWebViewSettings();
         if(savedInstanceState == null) startNewSession();
         else restoreWebViewState(savedInstanceState);
-        return mWebview;
+        return root;
     }
 
     // WebView.restoreState() does not restore the WebSettings or the client, so set them there

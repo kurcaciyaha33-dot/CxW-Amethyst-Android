@@ -53,7 +53,7 @@
             android:id="@+id/cxw_sync_action"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
-            android:backgroundTint="@color/minebutton_color"
+            style="@style/Widget.CxW.Button.Primary"
             android:textAllCaps="false"
             android:textColor="@color/primary_text" />
 
