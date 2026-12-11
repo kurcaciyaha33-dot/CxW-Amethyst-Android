@@ -663,6 +663,9 @@
     <string name="cxw_general_mcdir">Game folder</string>
     <string name="cxw_general_autojava">Automatic Java runtime selection</string>
     <string name="cxw_home_news_title">News</string>
+    <string name="cxw_rust_loading">Loading releases…</string>
+    <string name="cxw_rust_error">Could not load releases (check your internet connection).</string>
+    <string name="cxw_rust_android_note">No native Android build exists yet — download the Windows, Linux, or macOS build above and transfer it to your PC. It requires your own copy of Minecraft: Java Edition 26.3 on that PC.</string>
     <string name="cxw_settings_general">General</string>
     <string name="cxw_settings_updates">Updates</string>
     <string name="cxw_general_advanced">Advanced</string>

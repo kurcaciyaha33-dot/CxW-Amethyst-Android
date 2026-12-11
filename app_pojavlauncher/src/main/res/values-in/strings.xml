@@ -565,6 +565,9 @@
     <string name="cxw_general_mcdir">Folder game</string>
     <string name="cxw_general_autojava">Pemilihan Java runtime otomatis</string>
     <string name="cxw_home_news_title">Berita</string>
+    <string name="cxw_rust_loading">Memuat rilis…</string>
+    <string name="cxw_rust_error">Rilis gagal dimuat (periksa koneksi internet).</string>
+    <string name="cxw_rust_android_note">Belum ada build native Android — unduh build Windows, Linux, atau macOS di atas lalu pindahkan ke PC-mu. Butuh salinan Minecraft: Java Edition 26.3 milikmu sendiri di PC tersebut.</string>
     <string name="cxw_settings_general">Umum</string>
     <string name="cxw_settings_updates">Pembaruan</string>
     <string name="cxw_general_advanced">Lanjutan</string>
