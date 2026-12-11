@@ -540,4 +540,34 @@
     <string name="cxw_elyby_login_label">Login Ely.by</string>
     <string name="cxw_elyby_empty_fields">Fill in both the Ely.by username and password first.</string>
 
+    <!-- CxW Sync (phone <-> PC) -->
+    <string name="cxw_sync_title">CxW Sync</string>
+    <string name="cxw_sync_export_action">Choose destination &amp; export…</string>
+    <string name="cxw_sync_import_action">Choose a .zip file…</string>
+    <string name="cxw_sync_cancel">Cancel</string>
+    <string name="cxw_sync_export_intro">Create a .zip package to move to another PC/phone. Accounts store name &amp; type only. Choose installations:</string>
+    <string name="cxw_sync_no_profiles">No profiles/installations yet.</string>
+    <string name="cxw_sync_include_saves">Include the saves/ folder (worlds)</string>
+    <string name="cxw_sync_include_config">Include the config/ folder</string>
+    <string name="cxw_sync_select_one">Select at least one installation.</string>
+    <string name="cxw_sync_export_done">Export finished.</string>
+    <string name="cxw_sync_export_cancelled">Export cancelled.</string>
+    <string name="cxw_sync_import_intro">Choose a .zip package from Export Sync (PC or Android). Its contents are validated and shown before installing.</string>
+    <string name="cxw_sync_import_no_file">No file chosen.</string>
+    <string name="cxw_sync_validating">Validating package…</string>
+    <string name="cxw_sync_preview_summary">Package by CxW %1$s · %2$s · %3$d files · %4$d MB</string>
+    <string name="cxw_sync_accounts_note">Accounts in package (offline accounts are recreated locally; Ely.by/Microsoft need a fresh login):\n%1$s</string>
+    <string name="cxw_sync_no_accounts">No accounts in the package.</string>
+    <string name="cxw_sync_preview_ready">Package is valid. Review the contents, then tap Import.</string>
+    <string name="cxw_sync_import_result">Imported installations: %1$s</string>
+    <string name="cxw_sync_skipped">Skipped: %1$s</string>
+    <string name="cxw_sync_relogin">Accounts that need a fresh login on this device: %1$s</string>
+    <string name="cxw_sync_import_done_title">Sync import finished</string>
+    <string name="cxw_sync_failed">Failed: %1$s</string>
+    <string-array name="cxw_sync_conflicts">
+        <item>Auto-rename</item>
+        <item>Overwrite existing</item>
+        <item>Skip</item>
+    </string-array>
+
 </resources>

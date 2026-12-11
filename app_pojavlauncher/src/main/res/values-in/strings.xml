@@ -441,4 +441,34 @@
     <string name="cxw_elyby_password_hint">Password (2FA: password:token)</string>
     <string name="cxw_elyby_login_label">Login Ely.by</string>
     <string name="cxw_elyby_empty_fields">Isi username dan password Ely.by dulu.</string>
+
+    <!-- CxW Sync (HP <-> PC) -->
+    <string name="cxw_sync_title">CxW Sync</string>
+    <string name="cxw_sync_export_action">Pilih tujuan &amp; ekspor…</string>
+    <string name="cxw_sync_import_action">Pilih file .zip…</string>
+    <string name="cxw_sync_cancel">Batalkan</string>
+    <string name="cxw_sync_export_intro">Buat paket .zip untuk dipindahkan ke PC/HP lain. Akun hanya menyimpan nama &amp; tipe. Pilih instalasi:</string>
+    <string name="cxw_sync_no_profiles">Belum ada profil/instalasi.</string>
+    <string name="cxw_sync_include_saves">Sertakan folder saves/ (dunia)</string>
+    <string name="cxw_sync_include_config">Sertakan folder config/</string>
+    <string name="cxw_sync_select_one">Pilih minimal satu instalasi.</string>
+    <string name="cxw_sync_export_done">Ekspor selesai.</string>
+    <string name="cxw_sync_export_cancelled">Ekspor dibatalkan.</string>
+    <string name="cxw_sync_import_intro">Pilih paket .zip dari Ekspor Sync (PC atau Android). Isi akan divalidasi dan ditampilkan dulu sebelum dipasang.</string>
+    <string name="cxw_sync_import_no_file">Tidak ada file dipilih.</string>
+    <string name="cxw_sync_validating">Memvalidasi paket…</string>
+    <string name="cxw_sync_preview_summary">Paket oleh CxW %1$s · %2$s · %3$d file · %4$d MB</string>
+    <string name="cxw_sync_accounts_note">Akun dalam paket (offline dibuat ulang lokal; Ely.by/Microsoft perlu login ulang):\n%1$s</string>
+    <string name="cxw_sync_no_accounts">Tidak ada akun dalam paket.</string>
+    <string name="cxw_sync_preview_ready">Paket valid. Periksa isi, lalu klik Impor.</string>
+    <string name="cxw_sync_import_result">Instalasi diimpor: %1$s</string>
+    <string name="cxw_sync_skipped">Dilewati: %1$s</string>
+    <string name="cxw_sync_relogin">Akun yang perlu login ulang di perangkat ini: %1$s</string>
+    <string name="cxw_sync_import_done_title">Impor Sync selesai</string>
+    <string name="cxw_sync_failed">Gagal: %1$s</string>
+    <string-array name="cxw_sync_conflicts">
+        <item>Ganti nama otomatis</item>
+        <item>Timpa yang lama</item>
+        <item>Lewati</item>
+    </string-array>
 </resources>

@@ -16,6 +16,7 @@ import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.fragments.CxwAboutFragment;
+import net.kdt.pojavlaunch.fragments.CxwSyncFragment;
 import net.kdt.pojavlaunch.fragments.CxwUpdateFragment;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
@@ -63,6 +64,24 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
         about.setOnPreferenceClickListener(preference -> {
             if (getActivity() instanceof LauncherActivity) {
                 Tools.swapFragment((LauncherActivity) getActivity(), CxwAboutFragment.class, CxwAboutFragment.TAG, null);
+            }
+            return true;
+        });
+        addSyncPreference(category, "Ekspor Sync", R.string.cxw_sync_export_intro, CxwSyncFragment.MODE_EXPORT);
+        addSyncPreference(category, "Impor Sync", R.string.cxw_sync_import_intro, CxwSyncFragment.MODE_IMPORT);
+    }
+
+    private void addSyncPreference(PreferenceCategory category, String title, int summaryRes, String mode) {
+        Preference sync = new Preference(requireContext());
+        sync.setKey("cxw_sync_" + mode);
+        sync.setTitle(title);
+        sync.setSummary(summaryRes);
+        sync.setIcon(R.drawable.ic_menu_install_jar);
+        category.addPreference(sync);
+        sync.setOnPreferenceClickListener(preference -> {
+            if (getActivity() instanceof LauncherActivity) {
+                Tools.swapFragment((LauncherActivity) getActivity(), CxwSyncFragment.class,
+                        CxwSyncFragment.TAG, CxwSyncFragment.argsFor(mode));
             }
             return true;
         });
