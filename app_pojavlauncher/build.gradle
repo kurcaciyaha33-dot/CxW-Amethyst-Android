@@ -54,9 +54,17 @@ def getVersionName = {
     }
 }
 
-def getCxwVersionCode = {
+// Fallback when RELEASE_VERSION is unset (local builds). Keep in sync with
+// APP_VERSION in the root config.py of the CxW Launcher repository.
+def cxwFallbackVersion = "2.23.10.1"
+
+def cxwReleaseVersion = {
     String releaseVersion = System.getenv("RELEASE_VERSION") ?: ""
-    if (!(releaseVersion ==~ /[0-9]+(\.[0-9]+){2,3}/)) return 10000000
+    return (releaseVersion ==~ /[0-9]+(\.[0-9]+){2,3}/) ? releaseVersion : cxwFallbackVersion
+}
+
+def getCxwVersionCode = {
+    String releaseVersion = cxwReleaseVersion()
     def parts = releaseVersion.tokenize(".").collect { it as long }
     while (parts.size() < 4) parts.add(0L)
     long versionCode = parts[0] * 100000000L + parts[1] * 1000000L + parts[2] * 1000L + parts[3]
@@ -114,10 +122,10 @@ android {
         minSdkVersion 21
         targetSdkVersion 34
         versionCode getCxwVersionCode()
-        versionName (System.getenv("RELEASE_VERSION") ?: getVersionName())
+        versionName cxwReleaseVersion()
         multiDexEnabled true //important
         resValue 'string', 'curseforge_api_key', getCFApiKey()
-        resValue 'string', 'cxw_version', 'v' + (System.getenv("RELEASE_VERSION") ?: '2.23.9.4')
+        resValue 'string', 'cxw_version', 'v' + cxwReleaseVersion()
         externalNativeBuild {
             ndkBuild {
                 // Fix for Windows command line length limit
