@@ -528,7 +528,7 @@ public class LauncherActivity extends BaseActivity {
         // Sidebar order/labels mirror the desktop launcher exactly.
         // Installations and Mods live as tabs inside the Java Edition
         // page (see MainMenuFragment), like on desktop. Bedrock on Android
-        // is the Play Store game (com.mojang.minecraftpe), not "for Windows".
+        // is the Play Store game (com.mojang.minecraftpe), not the Windows edition.
         Button home = findViewById(R.id.nav_home);
         Button play = findViewById(R.id.nav_play);
         Button rust = findViewById(R.id.nav_rust);

@@ -14,7 +14,7 @@ import org.apache.commons.io.*;
 
 @SuppressWarnings("IOStreamConstructor")
 public class DownloadUtils {
-    public static final String USER_AGENT = Tools.APP_NAME;
+    public static final String USER_AGENT = "CxWLauncher/" + BuildConfig.VERSION_NAME + " (Android)";
     private static final int TIME_OUT = 10000;
 
     public static void download(String url, OutputStream os) throws IOException {

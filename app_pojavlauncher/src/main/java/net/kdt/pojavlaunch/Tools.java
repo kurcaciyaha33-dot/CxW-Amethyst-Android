@@ -164,7 +164,7 @@ public final class Tools {
             // Adopt pre-rebrand data: rename once when the new folder does not exist yet.
             if (!cxwRoot.exists() && legacyRoot.exists()) {
                 if (legacyRoot.renameTo(cxwRoot)) {
-                    Logger.appendToLog("CxW Launcher: migrated legacy game folder games/Amethyst -> games/CxWLauncher");
+                    Logger.appendToLog("CxW Launcher: migrated legacy game folder to games/CxWLauncher");
                 } else {
                     return legacyRoot;
                 }
@@ -191,7 +191,7 @@ public final class Tools {
                     copyMissingFiles(legacyRoot, newRoot);
                     if (!newRoot.exists()) newRoot.mkdirs();
                     new File(newRoot, ".cxw-migrated-amethyst").createNewFile();
-                    Logger.appendToLog("CxW Launcher: migrated legacy Amethyst game data into " + newRoot.getAbsolutePath());
+                    Logger.appendToLog("CxW Launcher: migrated legacy game data into " + newRoot.getAbsolutePath());
                 } catch (IOException e) {
                     Logger.appendToLog("CxW Launcher: legacy data migration failed: " + e);
                 }
