@@ -470,6 +470,10 @@
     <string name="cxw_version_show_snapshots">Tampilkan Snapshot</string>
     <string name="cxw_version_show_beta">Tampilkan Beta</string>
     <string name="cxw_version_show_alpha">Tampilkan Alpha</string>
+    <string name="cxw_progress_overall">Total: %1$d%%</string>
+    <string name="cxw_progress_cancel">Batal</string>
+    <string name="cxw_progress_cancelling">Membatalkan unduhan…</string>
+    <string name="cxw_view_log">Lihat Log</string>
     <string-array name="cxw_sync_conflicts">
         <item>Ganti nama otomatis</item>
         <item>Timpa yang lama</item>

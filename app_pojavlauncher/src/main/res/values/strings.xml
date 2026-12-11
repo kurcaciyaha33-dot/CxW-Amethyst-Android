@@ -568,6 +568,10 @@
     <string name="cxw_version_show_snapshots">Show Snapshots</string>
     <string name="cxw_version_show_beta">Show Beta</string>
     <string name="cxw_version_show_alpha">Show Alpha</string>
+    <string name="cxw_progress_overall">Total: %1$d%%</string>
+    <string name="cxw_progress_cancel">Cancel</string>
+    <string name="cxw_progress_cancelling">Cancelling download…</string>
+    <string name="cxw_view_log">View Log</string>
     <string-array name="cxw_sync_conflicts">
         <item>Auto-rename</item>
         <item>Overwrite existing</item>

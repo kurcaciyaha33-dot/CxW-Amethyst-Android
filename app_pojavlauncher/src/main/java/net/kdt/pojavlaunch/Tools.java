@@ -1152,13 +1152,16 @@ public final class Tools {
                         }
                     })
                     .setNegativeButton(showMore ? R.string.error_show_less : R.string.error_show_more, (p1, p2) -> showError(ctx, titleId, rolledMessage, e, exitIfOk, !showMore))
-                    .setNeutralButton(android.R.string.copy, (p1, p2) -> {
-                        ClipboardManager mgr = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
-                        mgr.setPrimaryClip(ClipData.newPlainText("error", printToString(e)));
+                    .setNeutralButton(R.string.cxw_view_log, (p1, p2) -> {
+                        // "Lihat Log": buka latestlog.txt di viewer eksternal.
+                        try {
+                            File logFile = new File(DIR_GAME_HOME, "latestlog.txt");
+                            if (logFile.exists()) openPath(ctx, logFile, false);
+                        } catch (Throwable ignored) {}
                         if(exitIfOk) {
                             if (ctx instanceof MainActivity) {
                                 fullyExit();
-                            } else {
+                            } else if (ctx instanceof Activity) {
                                 ((Activity) ctx).finish();
                             }
                         }

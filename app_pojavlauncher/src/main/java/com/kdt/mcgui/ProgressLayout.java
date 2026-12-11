@@ -5,9 +5,11 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,6 +23,7 @@ import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
 import net.kdt.pojavlaunch.progresskeeper.ProgressListener;
 import net.kdt.pojavlaunch.progresskeeper.TaskCountListener;
 import net.kdt.pojavlaunch.services.ProgressService;
+import net.kdt.pojavlaunch.tasks.MinecraftDownloader;
 
 import java.util.ArrayList;
 
@@ -61,6 +64,10 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
     private LinearLayout mLinearLayout;
     private TextView mTaskNumberDisplayer;
     private ImageView mFlipArrow;
+    // Overall (total) progress across determinate tasks + cancel affordance.
+    private TextProgressBar mOverallBar;
+    private Button mCancelButton;
+    private final java.util.HashMap<String, Integer> mProgressByKey = new java.util.HashMap<>();
 
 
 
@@ -86,6 +93,44 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
         mFlipArrow = findViewById(R.id.progress_flip_arrow);
         setBackgroundColor(getResources().getColor(R.color.background_bottom_bar));
         setOnClickListener(this);
+
+        // Total progress row (average of determinate per-task progress) pinned
+        // above the per-stage bars, plus a real Cancel button for downloads.
+        mOverallBar = new TextProgressBar(getContext());
+        mOverallBar.setTextPadding(getResources().getDimensionPixelOffset(R.dimen._6sdp));
+        LinearLayout.LayoutParams overallParams = new LinearLayout.LayoutParams(
+                LayoutParams.MATCH_PARENT, getResources().getDimensionPixelOffset(R.dimen._20sdp));
+        overallParams.bottomMargin = getResources().getDimensionPixelOffset(R.dimen._6sdp);
+        mLinearLayout.addView(mOverallBar, 0, overallParams);
+
+        mCancelButton = new Button(getContext());
+        mCancelButton.setText(R.string.cxw_progress_cancel);
+        mCancelButton.setTextColor(getResources().getColor(R.color.primary_text));
+        mCancelButton.setBackgroundColor(getResources().getColor(R.color.cxw_red));
+        LinearLayout.LayoutParams cancelParams = new LinearLayout.LayoutParams(
+                LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+        cancelParams.bottomMargin = getResources().getDimensionPixelOffset(R.dimen._6sdp);
+        mCancelButton.setOnClickListener(v -> {
+            MinecraftDownloader.requestCancel();
+            Toast.makeText(getContext(), R.string.cxw_progress_cancelling, Toast.LENGTH_SHORT).show();
+        });
+        mLinearLayout.addView(mCancelButton, 1, cancelParams);
+    }
+
+    private void updateOverallProgress() {
+        int sum = 0, count = 0;
+        for (Integer value : mProgressByKey.values()) {
+            if (value != null && value >= 0) { sum += value; count++; }
+        }
+        if (count == 0) {
+            mOverallBar.setIndeterminate(true);
+            mOverallBar.setText("");
+            return;
+        }
+        int average = sum / count;
+        mOverallBar.setIndeterminate(false);
+        mOverallBar.setProgress(average);
+        mOverallBar.setText(getContext().getString(R.string.cxw_progress_overall, average));
     }
 
 
@@ -153,6 +198,10 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
                 if(resid != -1) textView.setText(getContext().getString(resid, va));
                 else if(va.length > 0 && va[0] != null)textView.setText((String)va[0]);
                 else textView.setText("");
+                synchronized (mProgressByKey) {
+                    mProgressByKey.put(progressKey, progress);
+                    updateOverallProgress();
+                }
             });
         }
 
@@ -160,6 +209,10 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
         public void onProgressEnded() {
             post(()-> {
                 mLinearLayout.removeView(textView);
+                synchronized (mProgressByKey) {
+                    mProgressByKey.remove(progressKey);
+                    updateOverallProgress();
+                }
             });
         }
     }

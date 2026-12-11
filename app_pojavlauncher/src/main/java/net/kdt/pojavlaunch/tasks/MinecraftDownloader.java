@@ -61,6 +61,18 @@ public class MinecraftDownloader {
 
     private static final ThreadLocal<byte[]> sThreadLocalDownloadBuffer = new ThreadLocal<>();
 
+    /** Set by ProgressLayout's Cancel button; checked between files and in the await loop. */
+    private static final java.util.concurrent.atomic.AtomicBoolean sCancelRequested =
+            new java.util.concurrent.atomic.AtomicBoolean(false);
+
+    public static void requestCancel() {
+        sCancelRequested.set(true);
+    }
+
+    public static boolean isCancelRequested() {
+        return sCancelRequested.get();
+    }
+
     private boolean isLocalProfile = false;
     private boolean isOnline;
 
@@ -74,6 +86,7 @@ public class MinecraftDownloader {
     public void start(@Nullable Activity activity, @Nullable JMinecraftVersionList.Version version,
                       @NonNull String realVersion,
                       @NonNull AsyncMinecraftDownloader.DoneListener listener) {
+        sCancelRequested.set(false);
         if(activity != null){
             isLocalProfile = Tools.isLocalProfile(activity);
             isOnline = Tools.isOnline(activity);
@@ -116,7 +129,14 @@ public class MinecraftDownloader {
                 listener.onDownloadDone();
                 }
             }catch (Exception e) {
-                listener.onDownloadFailed(e);
+                if (sCancelRequested.get()) {
+                    // User pressed Cancel in the progress panel: stay in the
+                    // launcher silently (already-downloaded files are SHA-verified
+                    // and reused on the next Play, so nothing is lost).
+                    net.kdt.pojavlaunch.Logger.appendToLog("Minecraft download cancelled by user");
+                } else {
+                    listener.onDownloadFailed(e);
+                }
             }
             ProgressLayout.clearProgress(ProgressLayout.DOWNLOAD_MINECRAFT);
         });
@@ -157,11 +177,15 @@ public class MinecraftDownloader {
         downloaderPool.shutdown();
 
         try {
-            while (mDownloaderThreadException.get() == null &&
+            while (mDownloaderThreadException.get() == null && !sCancelRequested.get() &&
                     !downloaderPool.awaitTermination(33, TimeUnit.MILLISECONDS)) {
                 double speed = speedCalculator.feed(mInternetUsageCounter.get()) / ONE_MEGABYTE;
                 if(mUseFileCounter) reportProgressFileCounter(speed);
                 else reportProgressSizeCounter(speed);
+            }
+            if (sCancelRequested.get()) {
+                downloaderPool.shutdownNow();
+                throw new IOException("Download dibatalkan oleh pengguna.");
             }
             Exception thrownException = mDownloaderThreadException.get();
             if(thrownException != null) {
@@ -557,6 +581,7 @@ public class MinecraftDownloader {
         }
 
         private void runCatching() throws Exception {
+            if (sCancelRequested.get()) return; // cancelled: skip remaining queued files
             if(mDownloadClass == DownloadMirror.DOWNLOAD_CLASS_LIBRARIES && !Tools.isValidString(mTargetSha1)) {
                 // If we're downloading a library, try to get sha1 since it might be available as a file
                 tryGetLibrarySha1();
