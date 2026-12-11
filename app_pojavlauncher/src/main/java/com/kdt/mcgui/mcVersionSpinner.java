@@ -65,6 +65,13 @@ public class mcVersionSpinner extends ExtendedTextView {
     });
 
 
+    private Runnable mSelectionChangedListener;
+
+    /** Optional callback (e.g. play-bar icon refresh) fired on every selection change. */
+    public void setOnProfileSelectedListener(Runnable listener) {
+        mSelectionChangedListener = listener;
+    }
+
     /** Set the selection AND saves it as a shared preference */
     public void setProfileSelection(int position){
         setSelection(position);
@@ -72,6 +79,7 @@ public class mcVersionSpinner extends ExtendedTextView {
                 .putString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE,
                         mProfileAdapter.getItem(position).toString())
                 .apply();
+        if (mSelectionChangedListener != null) mSelectionChangedListener.run();
     }
 
     public void setSelection(int position){

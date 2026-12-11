@@ -548,6 +548,34 @@
     <string name="cxw_auth_offline_title">Akun offline</string>
     <string name="cxw_auth_offline_desc">Username lokal saja — tanpa password, bisa offline</string>
     <string name="cxw_profile_custom_path">Path kustom</string>
+    <string name="cxw_bedrock_patch_title">Bedrock Patch Notes</string>
+    <string name="cxw_page_faq_body">Detail platform dan gameplay ada di halaman resmi game.</string>
+    <string name="cxw_page_patch_soon">Patch notes akan muncul di sini bila tersedia.</string>
+    <string name="cxw_page_dlc_body">Konten unduhan dikelola lewat platform tempat game dibeli.</string>
+    <string name="cxw_page_bedrock_inst_body">Instalasi Bedrock dikelola Google Play, jadi versi dan instalasinya tidak dikelola launcher ini. Buka folder game atau halaman Play Store dari sini.</string>
+    <string name="cxw_page_addon_body">Pasang add-on (file .mcaddon / .mcpack) dengan menyalinnya ke folder pack di bawah, atau jelajahi situs add-on komunitas.</string>
+    <string name="cxw_accounts_add">Tambah akun…</string>
+    <string name="cxw_accounts_active">Aktif</string>
+    <string name="cxw_accounts_activate">Jadikan aktif</string>
+    <string name="cxw_editor_new_title">Instance Baru</string>
+    <string name="cxw_editor_edit_title">Edit Instalasi</string>
+    <string name="cxw_editor_resolution">Resolusi</string>
+    <string name="cxw_editor_more_options">OPSI LANJUTAN</string>
+    <string name="cxw_general_ram">RAM default</string>
+    <string name="cxw_general_mcdir">Folder game</string>
+    <string name="cxw_general_autojava">Pemilihan Java runtime otomatis</string>
+    <string name="cxw_home_news_title">Berita</string>
+    <string name="tab_play_title">Play</string>
+    <string name="cxw_skins_title">Skins</string>
+    <string name="cxw_mods_title">Mods</string>
+    <string name="cxw_page_faq_title">FAQ</string>
+    <string name="cxw_page_installation_title">Instalasi</string>
+    <string name="cxw_page_dlc_title">DLC</string>
+    <string name="cxw_page_addon_title">Add-On</string>
+    <string name="cxw_addon_behavior">Folder behavior_packs</string>
+    <string name="cxw_addon_resource">Folder resource_packs</string>
+    <string name="cxw_addon_curseforge">CurseForge Bedrock</string>
+    <string name="cxw_addon_mcpedl">MCPEDL</string>
     <string-array name="cxw_sync_conflicts">
         <item>Ganti nama otomatis</item>
         <item>Timpa yang lama</item>

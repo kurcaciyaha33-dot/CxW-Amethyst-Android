@@ -40,12 +40,10 @@ import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
 import net.kdt.pojavlaunch.extra.ExtraListener;
-import net.kdt.pojavlaunch.fragments.CxwBedrockFragment;
-import net.kdt.pojavlaunch.fragments.CxwInfoFragment;
+import net.kdt.pojavlaunch.fragments.CxwEditionFragment;
 import net.kdt.pojavlaunch.fragments.CxwInstallationsFragment;
 import net.kdt.pojavlaunch.fragments.CxwJavaSetupFragment;
 import net.kdt.pojavlaunch.fragments.CxwNewsFragment;
-import net.kdt.pojavlaunch.fragments.MainMenuFragment;
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
 import net.kdt.pojavlaunch.fragments.CxwModsFragment;
 import net.kdt.pojavlaunch.fragments.SelectAuthFragment;
@@ -149,14 +147,13 @@ public class LauncherActivity extends BaseActivity {
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
         @Override
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
-            mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
+            mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof CxwEditionFragment
                     ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
-            if (f instanceof MainMenuFragment) {
-                // Selection stays with whichever sidebar entry navigated
-                // here (Home and Java Edition both land on the main menu).
+            if (f instanceof CxwEditionFragment) {
+                // Selection stays with whichever sidebar entry navigated here.
                 if (mOpenInstallationsAfterHome) {
                     mOpenInstallationsAfterHome = false;
-                    ((MainMenuFragment) f).openVersionSelector();
+                    ((CxwEditionFragment) f).selectTabByKey("installations");
                 }
             } else if (f instanceof CxwInstallationsFragment) {
                 setSelectedNavigation(R.id.nav_play);
@@ -178,7 +175,7 @@ public class LauncherActivity extends BaseActivity {
     private final ExtraListener<Boolean> mSelectAuthMethod = (key, value) -> {
         Fragment fragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
         // Allow starting the add account only from the main menu, should it be moved to fragment itself ?
-        if(!(fragment instanceof MainMenuFragment)) return false;
+        if(!(fragment instanceof CxwEditionFragment)) return false;
 
         Tools.swapFragment(this, SelectAuthFragment.class, SelectAuthFragment.TAG, null);
         return false;
@@ -187,7 +184,7 @@ public class LauncherActivity extends BaseActivity {
     /* Listener for the settings fragment */
     private final View.OnClickListener mSettingButtonListener = v -> {
         Fragment fragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
-        if(fragment instanceof MainMenuFragment){
+        if(fragment instanceof CxwEditionFragment){
             Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
         } else{
             // The setting button doubles as a home button now
@@ -326,7 +323,7 @@ public class LauncherActivity extends BaseActivity {
             fragmentManager.beginTransaction()
                     .setReorderingAllowed(true)
                     .addToBackStack("ROOT")
-                    .add(R.id.container_fragment, MainMenuFragment.class, null, "ROOT").commit();
+                    .add(R.id.container_fragment, CxwEditionFragment.newInstance("home"), "ROOT").commit();
         }
 
 
@@ -525,10 +522,10 @@ public class LauncherActivity extends BaseActivity {
     }
 
     private void bindCxwNavigation() {
-        // Sidebar order/labels mirror the desktop launcher exactly.
-        // Installations and Mods live as tabs inside the Java Edition
-        // page (see MainMenuFragment), like on desktop. Bedrock on Android
-        // is the Play Store game (com.mojang.minecraftpe), not the Windows edition.
+        // Sidebar order/labels mirror the desktop launcher exactly; each entry
+        // opens its edition page (CxwEditionFragment with desktop tabs).
+        // Bedrock on Android is the Play Store game (com.mojang.minecraftpe),
+        // not the Windows edition.
         Button home = findViewById(R.id.nav_home);
         Button play = findViewById(R.id.nav_play);
         Button rust = findViewById(R.id.nav_rust);
@@ -539,46 +536,14 @@ public class LauncherActivity extends BaseActivity {
         Button news = findViewById(R.id.nav_news);
         Button settings = findViewById(R.id.nav_settings);
 
-        if (home != null) home.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_home);
-            Tools.backToMainMenu(this);
-        });
-        if (play != null) play.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_play);
-            Tools.backToMainMenu(this);
-        });
-        if (rust != null) rust.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_rust);
-            Tools.swapFragment(this, CxwInfoFragment.class, CxwInfoFragment.TAG,
-                    CxwInfoFragment.newInstance(R.string.cxw_nav_rust, R.string.cxw_page_rust_body,
-                            R.string.cxw_page_rust_btn, "https://github.com/kurcaciyaha33-dot/CxW-Launcher").getArguments());
-        });
-        if (bedrock != null) bedrock.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_bedrock);
-            Tools.swapFragment(this, CxwBedrockFragment.class, CxwBedrockFragment.TAG, null);
-        });
-        if (dungeons2 != null) dungeons2.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_dungeons2);
-            Tools.swapFragment(this, CxwInfoFragment.class, CxwInfoFragment.TAG,
-                    CxwInfoFragment.newInstance(R.string.cxw_nav_dungeons2, R.string.cxw_page_dungeons2_body,
-                            R.string.cxw_page_store_btn, "https://www.minecraft.net/en-us/about-dungeons-ii").getArguments());
-        });
-        if (dungeons != null) dungeons.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_dungeons);
-            Tools.swapFragment(this, CxwInfoFragment.class, CxwInfoFragment.TAG,
-                    CxwInfoFragment.newInstance(R.string.cxw_nav_dungeons, R.string.cxw_page_dungeons_body,
-                            R.string.cxw_page_store_btn, "https://www.minecraft.net/en-us/about-dungeons").getArguments());
-        });
-        if (legends != null) legends.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_legends);
-            Tools.swapFragment(this, CxwInfoFragment.class, CxwInfoFragment.TAG,
-                    CxwInfoFragment.newInstance(R.string.cxw_nav_legends, R.string.cxw_page_legends_body,
-                            R.string.cxw_page_store_btn, "https://www.minecraft.net/en-us/about-legends").getArguments());
-        });
-        if (news != null) news.setOnClickListener(v -> {
-            setSelectedNavigation(R.id.nav_news);
-            Tools.swapFragment(this, CxwNewsFragment.class, CxwNewsFragment.TAG, null);
-        });
+        if (home != null) home.setOnClickListener(v -> openEdition("home", R.id.nav_home, null));
+        if (play != null) play.setOnClickListener(v -> openEdition("java", R.id.nav_play, null));
+        if (rust != null) rust.setOnClickListener(v -> openEdition("rust", R.id.nav_rust, null));
+        if (bedrock != null) bedrock.setOnClickListener(v -> openEdition("bedrock", R.id.nav_bedrock, null));
+        if (dungeons2 != null) dungeons2.setOnClickListener(v -> openEdition("dungeons2", R.id.nav_dungeons2, null));
+        if (dungeons != null) dungeons.setOnClickListener(v -> openEdition("dungeons", R.id.nav_dungeons, null));
+        if (legends != null) legends.setOnClickListener(v -> openEdition("legends", R.id.nav_legends, null));
+        if (news != null) news.setOnClickListener(v -> openEdition("home", R.id.nav_news, "news"));
         if (settings != null) settings.setOnClickListener(v -> {
             setSelectedNavigation(R.id.nav_settings);
             Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
@@ -589,6 +554,23 @@ public class LauncherActivity extends BaseActivity {
         TextView versionView = findViewById(R.id.cxw_version);
         if (versionView != null) versionView.setText("v" + BuildConfig.VERSION_NAME);
         setSelectedNavigation(R.id.nav_home);
+    }
+
+    /** Open an edition page (or reselect its tab when already showing it). */
+    private void openEdition(String edition, int navId, String tabKey) {
+        setSelectedNavigation(navId);
+        Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+        if (current instanceof CxwEditionFragment && edition.equals(((CxwEditionFragment) current).getEdition())) {
+            if (tabKey != null) ((CxwEditionFragment) current).selectTabByKey(tabKey);
+            return;
+        }
+        Tools.swapFragment(this, CxwEditionFragment.class, CxwEditionFragment.TAG,
+                CxwEditionFragment.argsFor(edition));
+        if (tabKey != null) {
+            getSupportFragmentManager().executePendingTransactions();
+            Fragment opened = getSupportFragmentManager().findFragmentByTag(CxwEditionFragment.TAG);
+            if (opened instanceof CxwEditionFragment) ((CxwEditionFragment) opened).selectTabByKey(tabKey);
+        }
     }
 
     private void setSelectedNavigation(int selectedId) {

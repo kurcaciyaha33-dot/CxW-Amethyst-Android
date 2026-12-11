@@ -646,6 +646,34 @@
     <string name="cxw_auth_offline_title">Offline account</string>
     <string name="cxw_auth_offline_desc">Local username only — no password, works offline</string>
     <string name="cxw_profile_custom_path">Custom path</string>
+    <string name="cxw_bedrock_patch_title">Bedrock Patch Notes</string>
+    <string name="cxw_page_faq_body">Find platform and gameplay details on the official game page.</string>
+    <string name="cxw_page_patch_soon">Patch notes will appear here when available.</string>
+    <string name="cxw_page_dlc_body">Downloadable content is managed through the platform where the game was purchased.</string>
+    <string name="cxw_page_bedrock_inst_body">Bedrock installations are managed by Google Play, so versions and installs are not managed by this launcher. Open the game folder or its Play Store page from here.</string>
+    <string name="cxw_page_addon_body">Install add-ons (.mcaddon / .mcpack packs) by copying them into the pack folders below, or browse community add-on sites.</string>
+    <string name="cxw_accounts_add">Add account…</string>
+    <string name="cxw_accounts_active">Active</string>
+    <string name="cxw_accounts_activate">Make active</string>
+    <string name="cxw_editor_new_title">New Installation</string>
+    <string name="cxw_editor_edit_title">Edit Installation</string>
+    <string name="cxw_editor_resolution">Resolution</string>
+    <string name="cxw_editor_more_options">MORE OPTIONS</string>
+    <string name="cxw_general_ram">Default RAM</string>
+    <string name="cxw_general_mcdir">Game folder</string>
+    <string name="cxw_general_autojava">Automatic Java runtime selection</string>
+    <string name="cxw_home_news_title">News</string>
+    <string name="tab_play_title">Play</string>
+    <string name="cxw_skins_title">Skins</string>
+    <string name="cxw_mods_title">Mods</string>
+    <string name="cxw_page_faq_title">FAQ</string>
+    <string name="cxw_page_installation_title">Installation</string>
+    <string name="cxw_page_dlc_title">DLC</string>
+    <string name="cxw_page_addon_title">Add-On</string>
+    <string name="cxw_addon_behavior">behavior_packs folder</string>
+    <string name="cxw_addon_resource">resource_packs folder</string>
+    <string name="cxw_addon_curseforge">CurseForge Bedrock</string>
+    <string name="cxw_addon_mcpedl">MCPEDL</string>
     <string-array name="cxw_sync_conflicts">
         <item>Auto-rename</item>
         <item>Overwrite existing</item>

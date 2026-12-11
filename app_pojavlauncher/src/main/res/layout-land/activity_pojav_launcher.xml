@@ -3,13 +3,48 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:background="@color/cxw_bg">
+    android:background="@color/cxw_bg"
+    android:orientation="vertical">
 
-    <!-- CxW sidebar (desktop parity): account profile button on top, edition
-         entries in desktop order with icons, What's New / Settings pinned to
-         the bottom, version label last. Landscape-only by design decision;
-         compact width below 600dp mirrors desktop compact mode. -->
+    <!-- Desktop title bar mirror (#181818, 22dp app icon + 13px bold name).
+         Window controls are desktop-only and intentionally absent on Android. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="#181818"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@mipmap/ic_launcher" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="9dp"
+            android:text="@string/app_name"
+            android:textColor="@color/cxw_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#303030" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+    <!-- Sidebar mirrors the desktop launcher: account on top, edition
+         entries in desktop order, What's New / Settings pinned to the
+         bottom, version label last. -->
     <LinearLayout
         android:id="@+id/cxw_sidebar"
         android:layout_width="@dimen/cxw_sidebar_width"
@@ -144,4 +179,5 @@
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 </LinearLayout>

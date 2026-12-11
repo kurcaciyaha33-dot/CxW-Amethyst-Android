@@ -37,7 +37,7 @@ public class ElybyLoginFragment extends Fragment {
                 return;
             }
             ExtraCore.setValue(ExtraConstants.ELYBY_LOGIN_TODO, new String[]{username, password});
-            Tools.swapFragment(requireActivity(), MainMenuFragment.class, MainMenuFragment.TAG, null);
+            Tools.backToMainMenu(requireActivity());
         });
     }
 }
