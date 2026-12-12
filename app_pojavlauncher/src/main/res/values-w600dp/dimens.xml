@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Full desktop sidebar on regular landscape phones/tablets (>=600dp wide). -->
-    <dimen name="cxw_sidebar_width">250dp</dimen>
+    <!-- Mid-width landscape (>=600dp wide): 208dp sidebar. The full 250dp
+         desktop width is reserved for >=700dp-wide screens (values-w700dp)
+         so landscape phones keep a usable content area. -->
+    <dimen name="cxw_sidebar_width">208dp</dimen>
 </resources>

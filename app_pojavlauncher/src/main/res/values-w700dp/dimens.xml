@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Full 250dp desktop sidebar only on wide landscape screens; narrower
+         landscape phones use the 208dp (w600dp) / 168dp (default) widths so
+         the content area stays usable. -->
+    <dimen name="cxw_sidebar_width">250dp</dimen>
+</resources>

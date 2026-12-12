@@ -478,7 +478,7 @@
     <!-- Navigasi CxW + layar hasil rebuild (paritas desktop) -->
     <string name="cxw_nav_home">Home</string>
     <string name="cxw_nav_java">Minecraft: Java Edition</string>
-    <string name="cxw_nav_rust">Minecraft: Rust Edition</string>
+    <string name="cxw_nav_rust">CxW Rust System</string>
     <string name="cxw_nav_bedrock">Minecraft Bedrock</string>
     <string name="cxw_nav_dungeons2">Minecraft Dungeons II</string>
     <string name="cxw_nav_dungeons">Minecraft Dungeons</string>
@@ -490,7 +490,7 @@
     <string name="cxw_bedrock_not_installed">Belum terpasang di perangkat ini</string>
     <string name="cxw_bedrock_play">Mainkan</string>
     <string name="cxw_bedrock_store">Lihat di Google Play</string>
-    <string name="cxw_page_rust_body">Minecraft: Rust Edition adalah Minecraft 26.3 yang ditulis ulang dalam Rust — tanpa JVM. Di Android, pasang build native Starling untuk perangkatmu di bawah ini (login Microsoft atau main offline). Di PC, unduh build Windows, Linux, atau macOS. Butuh salinan Minecraft: Java Edition 26.3 milikmu sendiri yang legal.</string>
+    <string name="cxw_page_rust_body">CxW Rust System adalah game voxel Rust native dari CoCo X Who - satu program native tanpa JVM. Di desktop ia tertanam langsung di CxW Launcher dan juga tersedia standalone. Di Android, mainkan Minecraft: Java Edition di CxW Launcher, dan unduh build desktop CxW Rust System di bawah ini untuk PC atau Mac kamu.</string>
     <string name="cxw_page_rust_btn">Unduh dari GitHub</string>
     <string name="cxw_page_dungeons2_body">Minecraft Dungeons II tidak bisa diluncurkan dari CxW Launcher. Pasang dan mainkan lewat halaman store resminya.</string>
     <string name="cxw_page_dungeons_body">Minecraft Dungeons tidak bisa diluncurkan dari CxW Launcher. Pasang dan mainkan lewat halaman store resminya.</string>
@@ -567,9 +567,8 @@
     <string name="cxw_home_news_title">Berita</string>
     <string name="cxw_rust_loading">Memuat rilis…</string>
     <string name="cxw_rust_error">Rilis gagal dimuat (periksa koneksi internet).</string>
-    <string name="cxw_rust_starling_heading">Android · Starling (native)</string>
-    <string name="cxw_rust_desktop_heading">PC &amp; Mac · Build desktop</string>
-    <string name="cxw_rust_android_note">Starling adalah port Android gratis dan tidak resmi dari Minecraft: Java Edition 26.3 — tanpa JVM, rendering Vulkan. Ketuk APK perangkatmu di atas, izinkan pemasangan dari browser, lalu buka; saat pertama kali jalan ia mengunduh file game dari server Mojang dan menyiapkannya di HP-mu (butuh ±2 GB ruang kosong). Build desktop butuh salinan Minecraft 26.3 milikmu sendiri di PC/Mac tersebut.</string>
+    <string name="cxw_rust_system_heading">CxW Rust System - Build desktop (Windows, Linux, macOS)</string>
+    <string name="cxw_rust_android_note">CxW Rust System berjalan native di Windows, Linux, dan macOS - standalone, atau tertanam di CxW Launcher desktop. Belum ada build Android untuk Rust system; di perangkat ini gunakan halaman Java Edition di CxW Launcher yang sama. Build desktop diambil langsung dari rilis resmi GitHub CxW-Rust-System.</string>
     <string name="cxw_settings_general">Umum</string>
     <string name="cxw_settings_updates">Pembaruan</string>
     <string name="cxw_general_advanced">Lanjutan</string>

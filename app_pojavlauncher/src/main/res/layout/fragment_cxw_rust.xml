@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Minecraft: Rust Edition page: native Android (Starling) APK downloads
-     per ABI, plus desktop builds for the user's PC, fetched live from the
-     official GitHub releases. -->
+<!-- CxW Rust System page: desktop builds (Windows/Linux/macOS) fetched live
+     from the official CxW-Rust-System GitHub releases. The Rust system is
+     embedded natively in CxW Launcher on desktop; Android plays Java
+     Edition through the same launcher. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -39,7 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="@string/cxw_rust_starling_heading" />
+            android:text="@string/cxw_rust_system_heading" />
 
         <TextView
             android:id="@+id/cxw_rust_status"
@@ -51,28 +52,6 @@
 
         <LinearLayout
             android:id="@+id/cxw_rust_buttons"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="vertical" />
-
-        <TextView
-            style="@style/TextAppearance.CxW.Meta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/cxw_rust_desktop_heading" />
-
-        <TextView
-            android:id="@+id/cxw_rust_desktop_status"
-            style="@style/TextAppearance.CxW.Subtle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/cxw_rust_loading" />
-
-        <LinearLayout
-            android:id="@+id/cxw_rust_desktop_buttons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

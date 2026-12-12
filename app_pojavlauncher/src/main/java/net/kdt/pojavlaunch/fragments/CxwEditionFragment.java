@@ -179,7 +179,7 @@ public class CxwEditionFragment extends Fragment {
     private String brandFor(String edition) {
         switch (edition) {
             case "java": return "MINECRAFT: JAVA EDITION";
-            case "rust": return "MINECRAFT: RUST EDITION";
+            case "rust": return "CXW RUST SYSTEM";
             case "bedrock": return "MINECRAFT BEDROCK";
             case "dungeons2": return "MINECRAFT DUNGEONS II";
             case "dungeons": return "MINECRAFT DUNGEONS";

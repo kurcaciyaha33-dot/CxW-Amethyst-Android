@@ -2,7 +2,6 @@ package net.kdt.pojavlaunch.fragments;
 
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -32,39 +31,31 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Minecraft: Rust Edition page on Android. The top section offers the native
- * Android build (Starling APKs per ABI, fetched live from its latest release);
- * the bottom section offers the desktop builds (Windows/Linux/macOS) for the
- * user's PC. Both are pure download links to the official GitHub releases.
+ * CxW Rust System page on Android. The Rust system itself is a native
+ * desktop program (embedded in CxW Launcher on desktop and available
+ * standalone from its own repository); this page fetches its official
+ * desktop builds (Windows/Linux/macOS) live from the CxW-Rust-System
+ * GitHub releases so they can be downloaded to a PC/Mac. On Android,
+ * Java Edition is played through CxW Launcher instead.
  */
 public class CxwRustDownloadsFragment extends Fragment {
     public static final String TAG = "CXW_RUST_DOWNLOADS";
-    private static final String STARLING_RELEASES_API =
-            "https://api.github.com/repos/starling-client/starling/releases/latest";
-    private static final String DESKTOP_RELEASES_API =
-            "https://api.github.com/repos/kkerneldev/Elyhorizon/releases/latest";
+    private static final String SYSTEM_RELEASES_API =
+            "https://api.github.com/repos/kurcaciyaha33-dot/CxW-Rust-System/releases/latest";
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-
-    private static final Map<String, String> STARLING_ABI_LABELS = new LinkedHashMap<>();
-    static {
-        STARLING_ABI_LABELS.put("arm64-v8a", "Android · ARM64 (arm64-v8a)");
-        STARLING_ABI_LABELS.put("armeabi-v7a", "Android · ARM32 (armeabi-v7a)");
-        STARLING_ABI_LABELS.put("x86_64", "Android · x86_64");
-        STARLING_ABI_LABELS.put("x86", "Android · x86");
-    }
 
     private static final Map<String, String> PLATFORM_LABELS = new LinkedHashMap<>();
     static {
         PLATFORM_LABELS.put("-windows-x64.zip", "Windows x64");
-        PLATFORM_LABELS.put("-linux-x86_64.tar.gz", "Linux x86_64");
+        PLATFORM_LABELS.put("-windows-arm64.zip", "Windows ARM64");
+        PLATFORM_LABELS.put("-linux-x86_64.zip", "Linux x86_64");
+        PLATFORM_LABELS.put("-linux-arm64.zip", "Linux ARM64");
+        PLATFORM_LABELS.put("-macos-x86_64.zip", "macOS (Intel)");
         PLATFORM_LABELS.put("-macos-arm64.zip", "macOS (Apple Silicon)");
-        PLATFORM_LABELS.put("-macos-x64.zip", "macOS (Intel)");
     }
 
-    private LinearLayout starlingButtonsLayout;
-    private TextView starlingStatusView;
-    private LinearLayout desktopButtonsLayout;
-    private TextView desktopStatusView;
+    private LinearLayout buttonsLayout;
+    private TextView statusView;
     private Button retryButton;
 
     public CxwRustDownloadsFragment() {
@@ -73,10 +64,8 @@ public class CxwRustDownloadsFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        starlingButtonsLayout = view.findViewById(R.id.cxw_rust_buttons);
-        starlingStatusView = view.findViewById(R.id.cxw_rust_status);
-        desktopButtonsLayout = view.findViewById(R.id.cxw_rust_desktop_buttons);
-        desktopStatusView = view.findViewById(R.id.cxw_rust_desktop_status);
+        buttonsLayout = view.findViewById(R.id.cxw_rust_buttons);
+        statusView = view.findViewById(R.id.cxw_rust_status);
         retryButton = view.findViewById(R.id.cxw_rust_retry);
         retryButton.setOnClickListener(v -> load());
         load();
@@ -87,80 +76,44 @@ public class CxwRustDownloadsFragment extends Fragment {
     }
 
     private void load() {
-        starlingStatusView.setText(R.string.cxw_rust_loading);
-        desktopStatusView.setText(R.string.cxw_rust_loading);
+        statusView.setText(R.string.cxw_rust_loading);
         retryButton.setVisibility(View.GONE);
-        starlingButtonsLayout.removeAllViews();
-        desktopButtonsLayout.removeAllViews();
+        buttonsLayout.removeAllViews();
         PojavApplication.sExecutorService.execute(() -> {
-            loadStarling();
-            loadDesktop();
+            try {
+                JSONObject release = fetchLatestRelease(SYSTEM_RELEASES_API);
+                JSONArray assets = release.optJSONArray("assets");
+                List<String[]> rows = new ArrayList<>();
+                if (assets != null) {
+                    for (Map.Entry<String, String> platform : PLATFORM_LABELS.entrySet()) {
+                        for (int i = 0; i < assets.length(); i++) {
+                            JSONObject asset = assets.optJSONObject(i);
+                            if (asset == null) continue;
+                            String name = asset.optString("name");
+                            if (name.endsWith(platform.getKey())) {
+                                rows.add(new String[]{platform.getValue(),
+                                        asset.optString("browser_download_url")});
+                                break;
+                            }
+                        }
+                    }
+                }
+                String tag = release.optString("tag_name", "");
+                MAIN.post(() -> showRows(rows, tag));
+            } catch (Exception e) {
+                MAIN.post(this::showError);
+            }
         });
     }
 
-    private void loadStarling() {
-        try {
-            JSONObject release = fetchLatestRelease(STARLING_RELEASES_API);
-            JSONArray assets = release.optJSONArray("assets");
-            List<String[]> rows = new ArrayList<>();
-            if (assets != null) {
-                String deviceAbi = Build.SUPPORTED_ABIS.length > 0 ? Build.SUPPORTED_ABIS[0] : "";
-                List<String> abiOrder = new ArrayList<>();
-                if (STARLING_ABI_LABELS.containsKey(deviceAbi)) abiOrder.add(deviceAbi);
-                for (String abi : STARLING_ABI_LABELS.keySet()) {
-                    if (!abiOrder.contains(abi)) abiOrder.add(abi);
-                }
-                for (String abi : abiOrder) {
-                    for (int i = 0; i < assets.length(); i++) {
-                        JSONObject asset = assets.optJSONObject(i);
-                        if (asset == null) continue;
-                        String name = asset.optString("name");
-                        if (name.endsWith("-" + abi + ".apk")) {
-                            rows.add(new String[]{STARLING_ABI_LABELS.get(abi),
-                                    asset.optString("browser_download_url")});
-                        }
-                    }
-                }
-            }
-            String tag = release.optString("tag_name", "");
-            MAIN.post(() -> showRows(starlingButtonsLayout, starlingStatusView, rows, tag));
-        } catch (Exception e) {
-            MAIN.post(() -> showError(starlingStatusView));
-        }
-    }
-
-    private void loadDesktop() {
-        try {
-            JSONObject release = fetchLatestRelease(DESKTOP_RELEASES_API);
-            JSONArray assets = release.optJSONArray("assets");
-            List<String[]> rows = new ArrayList<>();
-            if (assets != null) {
-                for (int i = 0; i < assets.length(); i++) {
-                    JSONObject asset = assets.optJSONObject(i);
-                    if (asset == null) continue;
-                    String name = asset.optString("name");
-                    for (Map.Entry<String, String> platform : PLATFORM_LABELS.entrySet()) {
-                        if (name.endsWith(platform.getKey()) && !name.contains("setup")) {
-                            rows.add(new String[]{platform.getValue(), asset.optString("browser_download_url")});
-                        }
-                    }
-                }
-            }
-            String tag = release.optString("tag_name", "");
-            MAIN.post(() -> showRows(desktopButtonsLayout, desktopStatusView, rows, tag));
-        } catch (Exception e) {
-            MAIN.post(() -> showError(desktopStatusView));
-        }
-    }
-
-    private void showError(TextView statusView) {
+    private void showError() {
         statusView.setText(R.string.cxw_rust_error);
         retryButton.setVisibility(View.VISIBLE);
     }
 
-    private void showRows(LinearLayout layout, TextView statusView, List<String[]> rows, String tag) {
+    private void showRows(List<String[]> rows, String tag) {
         if (rows.isEmpty()) {
-            showError(statusView);
+            showError();
             return;
         }
         statusView.setText(tag.isEmpty() ? "" : tag);
@@ -177,7 +130,7 @@ public class CxwRustDownloadsFragment extends Fragment {
                 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(row[1]));
                 startActivity(intent);
             });
-            layout.addView(button);
+            buttonsLayout.addView(button);
         }
     }
 
